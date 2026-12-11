@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<!--
+  ======================================================================
+  引き継ぎメタ情報（他AI・エージェント向け）
+  - ページ名: 工事の価格の中身（/kakaku/）
+  - ステータス: 暫定確定（2026-12-09）
+  - 会社名: 東京ホームテック合同会社（※「株式会社」厳禁）
+  - 原文改変禁止: 本文・見出し・数値・計算式・まとめ・脚注は変更しないこと
+  - 配色規定（WCAG 4.5:1確認済み）:
+      accent=#1F3A5F, accent-soft=#e6ecf3, diff=#9a3e1a, diff-soft=#f6e7df,
+      stripe=#9a3e1a/#b5532a, zero=#2f7a4d, bg=#f7f6f3
+  - サイト本体パス: site_v2/kakaku/index.html
+  ======================================================================
+-->
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="format-detection" content="telephone=no">
+<title>工事の価格の中身｜東京ホームテック合同会社（暫定確定・引き継ぎ版）</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: #f7f6f3;
+    color: #1f2328;
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", "Meiryo", sans-serif;
+    font-size: 16px;
+    line-height: 1.8;
+  }
+  a { color: inherit; }
+  .nw { white-space: nowrap; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+  .narrow { max-width: 760px; margin: 0 auto; }
+
+  /* ヘッダー */
+  .site-header {
+    background: #ffffff;
+    border-bottom: 1px solid #dadde1;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 58px;
+    padding: 8px 0;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    color: #1f2328;
+    font-size: 15px;
+    min-width: 0;
+  }
+  .brand__mark { width: 26px; height: 18px; flex-shrink: 0; }
+  .header-tel {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: #1f2328;
+    border: 1.5px solid #1f2328;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    background: #ffffff;
+    white-space: nowrap;
+  }
+  .header-tel__sub { display: none; font-size: 11px; font-weight: 400; color: #5b6168; }
+  @media (min-width: 640px) {
+    .header-tel__sub { display: inline; }
+  }
+
+  /* 本文セクション */
+  .sec { padding: 28px 0 36px; background: #f7f6f3; }
+  .kakaku-scope {
+    --bg:#f7f6f3; --card:#ffffff; --ink:#1f2328; --sub:#5b6168; --line:#e2e0db;
+    --accent:#1F3A5F; --accent-soft:#e6ecf3; --same:#8a929b; --same-soft:#eceeef;
+    --diff:#9a3e1a; --diff-soft:#f6e7df; --zero:#2f7a4d; --zero-soft:#e2f1e7;
+    color: var(--ink);
+    line-height: 1.8;
+  }
+  .kakaku-scope h1 { font-size: clamp(1.45rem, 4vw, 1.85rem); line-height: 1.35; margin: 0 0 8px; }
+  .kakaku-scope .lead { color: var(--sub); margin: 0 0 28px; }
+  .kakaku-scope h2 { font-size: 1.25rem; line-height: 1.5; margin: 40px 0 14px; padding-left: 12px; border-left: 5px solid var(--accent); }
+  .kakaku-scope p { margin: 0 0 12px; }
+  .kakaku-scope .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 14px; margin: 0 0 14px; }
+  .kakaku-scope .formula { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 12px; }
+  .kakaku-scope .chip { display: inline-block; padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: .95rem; white-space: nowrap; }
+  .kakaku-scope .chip.same { background: var(--same-soft); color: var(--ink); border: 1px solid var(--line); }
+  .kakaku-scope .chip.diff { background: var(--diff-soft); color: var(--diff); border: 1px solid var(--diff); }
+  .kakaku-scope .op { color: var(--sub); font-weight: 700; }
+  .kakaku-scope .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: .88rem; color: var(--sub); }
+  .kakaku-scope .legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .kakaku-scope .legend .l-same::before { background: var(--same-soft); border: 1px solid var(--same); }
+  .kakaku-scope .legend .l-diff::before { background: var(--diff-soft); border: 1px solid var(--diff); }
+  .kakaku-scope .item { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-items: start; }
+  .kakaku-scope .tag { font-size: .78rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; white-space: nowrap; margin-top: 4px; }
+  .kakaku-scope .tag.same { background: var(--same-soft); color: var(--sub); border: 1px solid var(--line); }
+  .kakaku-scope .tag.diff { background: var(--diff-soft); color: var(--diff); }
+  .kakaku-scope .item h3 { font-size: 1.08rem; margin: 0; }
+  .kakaku-scope .item .body { grid-column: 1 / -1; }
+  .kakaku-scope .item .body p:last-child { margin-bottom: 4px; }
+  .kakaku-scope .num { font-weight: 700; }
+  .kakaku-scope .ad { border-top: 1px solid var(--line); padding: 16px 0 12px; }
+  .kakaku-scope .ad:first-of-type { border-top: none; padding-top: 4px; }
+  .kakaku-scope .ad-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .kakaku-scope .ad-name { font-weight: 700; font-size: 1.05rem; }
+  .kakaku-scope .ad-cost { font-weight: 700; font-size: 1.15rem; color: var(--diff); white-space: nowrap; }
+  .kakaku-scope .ad-cost.zero { color: var(--zero); }
+  .kakaku-scope .track { position: relative; height: 14px; background: var(--same-soft); border-radius: 7px; margin: 8px 0 8px; overflow: hidden; }
+  .kakaku-scope .bar { position: absolute; top: 0; bottom: 0; border-radius: 7px; background: var(--diff); }
+  .kakaku-scope .bar.range { background: repeating-linear-gradient(90deg, var(--diff) 0 6px, #b5532a 6px 12px); }
+  .kakaku-scope .ad-note { font-size: .92rem; color: var(--sub); margin: 0; }
+  .kakaku-scope .scale { display: flex; justify-content: space-between; font-size: .78rem; color: var(--sub); margin-top: 6px; }
+  .kakaku-scope .calc { font-size: .9rem; color: var(--sub); background: var(--same-soft); border-radius: 8px; padding: 8px 12px; margin: 8px 0 0; }
+  .kakaku-scope .summary { background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 12px; padding: 18px; }
+  .kakaku-scope .summary p { margin: 0 0 8px; }
+  .kakaku-scope .summary p:last-child { margin: 0; }
+  .kakaku-scope .foot { margin-top: 28px; font-size: .85rem; color: var(--sub); }
+  .more-wrap { margin-top: 24px; }
+  .more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+    color: #1F3A5F;
+    text-decoration: none;
+    border-bottom: 1.5px solid #1F3A5F;
+    padding-bottom: 2px;
+  }
+
+  /* 下部共通CTA */
+  .cta-sec {
+    background: #eef0f3;
+    border-top: 1px solid #dadde1;
+    padding: 36px 0;
+  }
+  .cta-title {
+    text-align: center;
+    font-size: 1.25rem;
+    margin: 0 0 14px;
+    color: #1f2328;
+  }
+  .promise3 {
+    list-style: none;
+    padding: 0;
+    margin: 0 auto 22px;
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.95rem;
+  }
+  .promise3 li { display: flex; align-items: center; gap: 8px; }
+  .btns {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+  }
+  .btn-item { width: 100%; max-width: 300px; text-align: center; }
+  .btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    width: 100%;
+    min-height: 56px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+  }
+  .btn--form {
+    background: #1F3A5F;
+    color: #ffffff;
+    flex-direction: row;
+    gap: 8px;
+  }
+  .btn--tel {
+    background: #ffffff;
+    color: #1F2328;
+    border: 2px solid #1F2328;
+  }
+  .btn__top { display: inline-flex; align-items: center; gap: 6px; font-size: 0.92rem; }
+  .btn__num { font-size: 1.15rem; letter-spacing: .02em; }
+  .note { margin: 6px 0 0; font-size: 0.82rem; color: #5b6168; }
+
+  /* フッター */
+  .site-footer {
+    background: #1f2328;
+    color: #e8eaed;
+    padding: 32px 0 40px;
+    font-size: 0.88rem;
+  }
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 1rem;
+    margin: 0 0 12px;
+  }
+  .footer-info p { margin: 0 0 4px; color: #cfd4da; }
+  .footer-info a { color: #ffffff; }
+  .icon { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+</style>
+</head>
+<body>
+<div style="background:#1F3A5F;color:#FFFFFF;padding:8px 14px;font-size:13px;line-height:1.5;font-family:'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;"><a href="../" style="color:#FFFFFF;font-weight:700;text-decoration:none;">← 確認ページ一覧へ戻る</a></div>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-tel" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22 6 12 13 2 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></symbol>
+  <symbol id="logo-mark" viewBox="104.39 94.89 44.22 29.11"><polygon fill="#F08300" points="126.5 94.89 104.39 117 114.65 117 114.65 124 121.65 124 121.65 114 130.65 114 130.65 124 137.65 124 137.65 117 148.61 117 126.5 94.89"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="#main">
+      <svg class="brand__mark" aria-hidden="true" focusable="false"><use href="#logo-mark"></use></svg>
+      <span>東京ホームテック合同会社</span>
+    </a>
+    <a class="header-tel" href="tel:0120156559" aria-label="電話をかける 0120-156-559">
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-tel"></use></svg>
+      <span class="nw">0120-156-559</span>
+      <span class="header-tel__sub">受付 9:00〜18:00（月曜休）</span>
+    </a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="sec">
+    <div class="wrap narrow kakaku-scope">
+<h1>工事の価格の中身</h1>
+<p class="lead">同じ工事でも、会社によって見積もりの金額が違うのはなぜか。金額の中身を分けて見ると、差が出る所と出ない所がはっきりします。</p>
+
+<h2>金額は6つでできている</h2>
+<div class="card">
+  <div class="formula" aria-label="材料＋人工＋足場＋宣伝費＋会社経費＋利益">
+    <span class="chip same">材料</span><span class="op">＋</span>
+    <span class="chip same">人工</span><span class="op">＋</span>
+    <span class="chip same">足場</span><span class="op">＋</span>
+    <span class="chip diff">宣伝費</span><span class="op">＋</span>
+    <span class="chip diff">会社経費</span><span class="op">＋</span>
+    <span class="chip diff">利益</span>
+  </div>
+  <div class="legend"><span class="l-same">どの会社もほぼ同じ</span><span class="l-diff">会社によって差が出る</span></div>
+</div>
+
+<h2>どの会社でも、ほぼ同じ所</h2>
+
+<div class="card item">
+  <span class="tag same">差なし</span>
+  <h3>材料</h3>
+  <div class="body"><p>同じ材料を同じ量だけ使うので、数量も金額も、どの会社でも差はありません。</p></div>
+</div>
+
+<div class="card item">
+  <span class="tag same">差なし</span>
+  <h3>人工（職人の手間）</h3>
+  <div class="body">
+    <p>職人の腕は、10年やっていれば差はありません。これもどの会社でも同じです。</p>
+    <p>実際に、私たちも大手の下請けの仕事をこなしてきた経験があります。</p>
+    <p>屋根と外壁の塗装なら、一般的な2階建ての戸建てで、丁寧に仕事をすると<span class="num">15人工</span>はかかります。</p>
+  </div>
+</div>
+
+<div class="card item">
+  <span class="tag same">大差なし</span>
+  <h3>足場</h3>
+  <div class="body"><p>ほぼ99％が外注なので、これも金額に大きな差はありません。</p></div>
+</div>
+
+<h2>会社によって差が出る所</h2>
+
+<div class="card item">
+  <span class="tag diff">差あり</span>
+  <h3>会社経費と利益</h3>
+  <div class="body"><p>会社の大きさや、経営の方針によって変わります。</p></div>
+</div>
+
+<div class="card item">
+  <span class="tag diff">差が大きい</span>
+  <h3>宣伝費（お客様を集めるお金）</h3>
+  <div class="body"><p>どうやってお客様と出会ったかで、1軒の契約にかかるお金が大きく変わります。次の比べで見てください。</p></div>
+</div>
+
+<h2>契約1軒あたりの宣伝費の比べ</h2>
+<div class="card">
+
+  <div class="ad">
+    <div class="ad-head"><span class="ad-name">相見積もりのポータルサイト</span><span class="ad-cost">平均 25〜35万円</span></div>
+    <div class="track" aria-hidden="true"><div class="bar range" style="left:0;width:100%"></div><div class="bar" style="left:0;width:71.4%"></div></div>
+    <p class="ad-note">1軒の契約に10万円前後と、契約金額の10％の手数料がかかるのが一般的です。メリットも無くはないですが、正直割高です。</p>
+    <p class="calc">例：150万円の契約なら 10万円 ＋ 150万円×10％（15万円）＝ 約25万円</p>
+  </div>
+
+  <div class="ad">
+    <div class="ad-head"><span class="ad-name">営業マンを雇う</span><span class="ad-cost">約18万円＋歩合</span></div>
+    <div class="track" aria-hidden="true"><div class="bar" style="left:0;width:50.8%"></div></div>
+    <p class="ad-note">月1.5軒・年18件の契約として、最低賃金で年320万円＋歩合。月2軒（年24件）の契約を取れれば、優秀な人です。</p>
+    <p class="calc">320万円 ÷ 18件 ＝ 1件あたり約18万円（約17.8万円。歩合は別）</p>
+  </div>
+
+  <div class="ad">
+    <div class="ad-head"><span class="ad-name">チラシのポスティング</span><span class="ad-cost">約9.6〜12万円</span></div>
+    <div class="track" aria-hidden="true"><div class="bar range" style="left:0;width:34.3%"></div><div class="bar" style="left:0;width:27.4%"></div></div>
+    <p class="ad-note">チラシの原価にもよりますが、1軒あたり12〜15円ほど。8,000枚配って1件の契約として計算します。</p>
+    <p class="calc">8,000枚 × 12〜15円 ＝ 96,000〜120,000円</p>
+  </div>
+
+  <div class="ad">
+    <div class="ad-head"><span class="ad-name">ご紹介・近くの工事のときに頼まれた</span><span class="ad-cost zero">0円</span></div>
+    <div class="track" aria-hidden="true"></div>
+    <p class="ad-note">宣伝費はかかりません。</p>
+  </div>
+
+  <div class="scale" aria-hidden="true"><span>0円</span><span>35万円</span></div>
+</div>
+
+<h2>まとめ</h2>
+<div class="summary">
+  <p>材料・人工・足場は、どの会社でもほぼ同じです。</p>
+  <p>金額の差が出るのは、<strong>宣伝費・会社経費・利益</strong>の3つ。とくに宣伝費は、お客様との出会い方によって<strong>0円から35万円ほど</strong>まで開きます。</p>
+  <p>同じ工事でも見積もりの金額が違うのは、主にこの部分の違いです。</p>
+</div>
+
+<p class="foot">金額は目安です。チラシの金額は「8,000枚で1件の契約」、営業マンの金額は「月1.5件・年18件の契約・歩合は別」として計算しています。</p>
+      <div class="more-wrap"><a class="more" href="#cta"><span>料金の目安を見る（本番サイト内 /ryokin/ へ接続）</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></a></div>
+    </div>
+  </section>
+
+  <section id="cta" class="cta-sec" aria-labelledby="kk-cta">
+    <div class="wrap">
+      <h2 class="cta-title" id="kk-cta">決める前に、まずは<wbr>ご相談ください</h2>
+      <ul class="promise3">
+        <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg><span>見積もりは無料です</span></li>
+        <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg><span>その場で契約を求めません</span></li>
+        <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg><span>お断りいただいても費用はかかりません</span></li>
+      </ul>
+      <div class="btns">
+        <div class="btn-item">
+          <a class="btn btn--form" href="mailto:info@tokyohometec.jp?subject=%E7%84%A1%E6%96%99%E8%A6%8B%E7%A9%8D%E3%82%82%E3%82%8A%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"></use></svg>
+            <span>無料で見積もりを頼む</span>
+          </a>
+          <p class="note"><span class="nw">24時間受付・</span><span class="nw">翌営業日までに</span><span class="nw">お返事します</span></p>
+        </div>
+        <div class="btn-item">
+          <a class="btn btn--tel" href="tel:0120156559">
+            <span class="btn__top"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-tel"></use></svg><span>電話で相談する</span></span>
+            <span class="btn__num"><span class="nw">0120-156-559</span></span>
+          </a>
+          <p class="note"><span class="nw">受付 9:00〜18:00</span><span class="nw">（月曜・年末年始はお休み）</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="footer-brand">
+      <svg class="brand__mark" aria-hidden="true" focusable="false"><use href="#logo-mark"></use></svg>
+      <span>東京ホームテック合同会社</span>
+    </p>
+    <div class="footer-info">
+      <p><span class="nw">〒185-0012</span> <span class="nw">東京都国分寺市</span><span class="nw">本町4-21-1-302</span></p>
+      <p>電話 <a href="tel:0120156559"><span class="nw">0120-156-559</span></a></p>
+      <p><span class="nw">受付 9:00〜18:00</span>／定休日 <span class="nw">毎週月曜日・</span><span class="nw">年末年始</span></p>
+      <p>メール <a href="mailto:info@tokyohometec.jp">info@tokyohometec.jp</a></p>
+      <p>対応エリア 国分寺市とその周辺</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

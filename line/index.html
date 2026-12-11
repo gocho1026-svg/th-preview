@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<!--
+  ======================================================================
+  引き継ぎメタ情報（他AI・エージェント向け）
+  - 対象: 東京ホームテック合同会社 公式LINE ＆ TOP問い合わせ導線
+  - ステータス: 構成・見た目の型はほぼ確定（2026-12-09）／文言・中身は今後変更予定
+  - 会社名: 東京ホームテック合同会社（※「株式会社」厳禁）
+  - 内容:
+      1. 公式LINE画面（動く見本：2吹き出しあいさつ＋3問診断＋3段リッチメニュー）
+      2. TOPページLINEボタン見た目（電話ボタンと被らない緑系3案）
+  - 元設計メモ: line-design-spec.md / line-handoff.md
+  ======================================================================
+-->
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>公式LINE＆TOPボタン設計見本｜東京ホームテック合同会社（型ほぼ確定・中身変更予定）</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    padding: 16px 12px 36px;
+    background: #f1f3f5;
+    color: #1f2328;
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", "Meiryo", sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .shell { max-width: 420px; margin: 0 auto; }
+  .status-banner {
+    background: #fff4e6;
+    border: 1.5px solid #f3c6a5;
+    color: #9a3e1a;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    line-height: 1.55;
+  }
+  .tabs2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .tabs3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .tab-btn {
+    appearance: none;
+    border: 1.5px solid #cfd4da;
+    background: #ffffff;
+    color: #1f2328;
+    border-radius: 8px;
+    padding: 9px 6px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .tab-btn[aria-selected="true"] {
+    background: #1F3A5F;
+    color: #ffffff;
+    border-color: #1F3A5F;
+  }
+  .hidden { display: none !important; }
+
+  /* パネル1：LINE画面 */
+  .phone-frame {
+    border: 2px solid #1F3A5F;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #1A1E24;
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+  }
+  .line-hdr {
+    background: #111418;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-bottom: 1px solid #2A2F38;
+  }
+  .line-hdr__left { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .line-hdr__badge {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #06C755;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .line-hdr__title { font-size: 12.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .line-hdr__right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .theme-btn {
+    border: 1px solid #4B5563;
+    background: transparent;
+    color: #E5E7EB;
+    border-radius: 5px;
+    padding: 2px 6px;
+    font-size: 10px;
+    cursor: pointer;
+  }
+  .talk-area {
+    height: 330px;
+    overflow-y: auto;
+    padding: 10px;
+    background: #1A1E24;
+  }
+  .talk-area.is-light { background: #E8ECEF; }
+  .msg-row { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 10px; }
+  .msg-row.is-user { justify-content: flex-end; }
+  .avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 1px solid #dadde1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .bubble {
+    background: #ffffff;
+    color: #1f2328;
+    border-radius: 14px;
+    border-top-left-radius: 4px;
+    padding: 9px 11px;
+    font-size: 11.5px;
+    line-height: 1.6;
+    max-width: 280px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.14);
+  }
+  .bubble p { margin: 0 0 6px; }
+  .bubble p:last-child { margin-bottom: 0; }
+  .bubble-user {
+    background: #06C755;
+    color: #111418;
+    font-weight: 700;
+    font-size: 11.5px;
+    padding: 6px 11px;
+    border-radius: 14px;
+    border-top-right-radius: 4px;
+    max-width: 260px;
+  }
+
+  /* Flex風診断カード */
+  .diag-card {
+    flex: 1;
+    min-width: 0;
+    max-width: 300px;
+    background: #ffffff;
+    color: #1f2328;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.16);
+  }
+  .diag-top {
+    background: #1F3A5F;
+    color: #ffffff;
+    text-align: center;
+    padding: 9px 10px;
+    border-bottom: 4px solid #F08300;
+  }
+  .diag-top__sub { font-size: 11px; font-weight: 700; }
+  .diag-top__sub span { font-size: 14px; color: #FDE68A; }
+  .diag-top__title { font-size: 14px; font-weight: 700; margin-top: 1px; }
+  .diag-body { padding: 10px; }
+  .diag-qhead { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .qbadge {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #1F3A5F;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .diag-qtxt { font-size: 12px; font-weight: 700; line-height: 1.35; }
+  .diag-meta { display: flex; justify-content: space-between; font-size: 10.5px; color: #5b6168; margin-bottom: 6px; }
+  .diag-back { background: none; border: none; color: #1F3A5F; font-weight: 700; text-decoration: underline; cursor: pointer; padding: 0; font-size: 10.5px; }
+  .opt-list { display: flex; flex-direction: column; gap: 6px; }
+  .opt-btn {
+    width: 100%;
+    padding: 8px 9px;
+    border: 1px solid #dadde1;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #1f2328;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+  }
+  .opt-btn:hover { background: #f4f5f6; }
+  .diag-result {
+    background: #eef3f8;
+    border: 1px solid #1F3A5F;
+    border-radius: 8px;
+    padding: 9px;
+    font-size: 11.5px;
+    margin-bottom: 8px;
+  }
+  .diag-result__t { font-weight: 700; color: #1F3A5F; margin-bottom: 4px; }
+  .diag-reset {
+    width: 100%;
+    padding: 7px;
+    border-radius: 6px;
+    border: 1px solid #1F3A5F;
+    background: #ffffff;
+    color: #1F3A5F;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* リッチメニュー */
+  .rich-menu { background: #ffffff; color: #1f2328; border-top: 1px solid #dadde1; }
+  .rich-top { display: grid; grid-template-columns: 5fr 7fr; font-size: 10.5px; font-weight: 700; line-height: 1.3; }
+  .rich-top button { border: none; padding: 8px 6px; cursor: pointer; text-align: center; font-family: inherit; font-size: inherit; font-weight: inherit; }
+  .rich-top__l { background: #FFF4E6; color: #1F2328; border-right: 1px solid #F3D4BD; }
+  .rich-top__l span.em { display: block; color: #9A3E1A; }
+  .rich-top__r { background: #1F3A5F; color: #ffffff; }
+  .rich-top__r span.em { display: block; color: #FDE68A; }
+  .rich-mid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid #dadde1;
+    border-bottom: 1px solid #dadde1;
+  }
+  .rich-tile {
+    border: none;
+    border-right: 1px solid #dadde1;
+    background: #ffffff;
+    color: #1f2328;
+    padding: 9px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-size: 10.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .rich-tile:last-child { border-right: none; }
+  .rich-tile:hover { background: #f4f5f6; }
+  .rich-btm {
+    background: #F1F3F5;
+    color: #1F2328;
+    padding: 6px 10px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 10.5px;
+    font-weight: 700;
+  }
+  .line-inputbar {
+    background: #111418;
+    color: #ffffff;
+    border-top: 1px solid #2A2F38;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11.5px;
+  }
+  .line-inputbar__actions { display: flex; gap: 14px; }
+  .line-inputbar button { background: none; border: none; color: #ffffff; font-weight: 700; font-size: 11.5px; cursor: pointer; padding: 0; }
+
+  /* パネル2：TOPボタン3案 */
+  .top-frame {
+    border: 2px solid #1F3A5F;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #ffffff;
+    color: #1f2328;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  }
+  .top-hdr {
+    background: #ffffff;
+    border-bottom: 1px solid #dadde1;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .top-hdr__brand { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; }
+  .opt-badge { background: #EDF9F1; color: #05642A; font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 5px; }
+  .top-hero { background: #f4f5f6; padding: 14px 12px; }
+  .top-hero__area { font-size: 11px; font-weight: 700; color: #5b6168; margin: 0 0 4px; }
+  .top-hero__h1 { font-size: 16px; font-weight: 700; margin: 0 0 12px; line-height: 1.4; }
+  .btn-stack { display: flex; flex-direction: column; gap: 8px; }
+  .tbtn {
+    width: 100%;
+    border-radius: 8px;
+    min-height: 50px;
+    padding: 8px 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 12.5px;
+    border: none;
+  }
+  .tbtn--form { background: #1F3A5F; color: #ffffff; }
+  .tbtn--tel {
+    background: #ffffff;
+    color: #1F2328;
+    border: 2px solid #1F2328;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .tbtn--line { cursor: pointer; }
+  .top-note { font-size: 10.5px; color: #5b6168; margin: 10px 0 0; }
+  .fix3 {
+    border-top: 1px solid #dadde1;
+    background: #ffffff;
+    padding: 6px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .fix3__item {
+    border-radius: 6px;
+    padding: 8px 4px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    border: none;
+  }
+</style>
+</head>
+<body>
+<div style="background:#1F3A5F;color:#FFFFFF;padding:8px 14px;font-size:13px;line-height:1.5;font-family:'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;"><a href="../" style="color:#FFFFFF;font-weight:700;text-decoration:none;">← 確認ページ一覧へ戻る</a></div>
+<div class="shell">
+
+  <div class="status-banner">
+    【引き継ぎ見本】構成・見た目の型はほぼ確定（2026-12-09）／あいさつ文・診断質問・リッチメニューの4項目・文言などの中身は今後変更予定です。
+  </div>
+
+  <!-- 2タブ切替 -->
+  <div class="tabs2" role="tablist" aria-label="LINEプレビュー切替">
+    <button type="button" role="tab" aria-selected="true" id="mtab-line" onclick="switchMainTab('line')" class="tab-btn">1. 公式LINE画面（動く見本）</button>
+    <button type="button" role="tab" aria-selected="false" id="mtab-top" onclick="switchMainTab('top')" class="tab-btn">2. TOPボタン見た目（3案）</button>
+  </div>
+
+  <!-- パネル1：公式LINE画面 -->
+  <div id="panel-line" class="phone-frame">
+    <div class="line-hdr">
+      <div class="line-hdr__left">
+        <span aria-hidden="true">‹</span>
+        <span class="line-hdr__badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="#ffffff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+        </span>
+        <span class="line-hdr__title">東京ホームテック合同会社</span>
+      </div>
+      <div class="line-hdr__right">
+        <button type="button" onclick="toggleTalkTheme()" class="theme-btn">明/暗</button>
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      </div>
+    </div>
+
+    <div id="talk-area" class="talk-area">
+      <!-- 1通目：あいさつ（仮案） -->
+      <div class="msg-row">
+        <div class="avatar">
+          <svg viewBox="104.39 94.89 44.22 29.11" width="16" height="11" aria-hidden="true">
+            <polygon fill="#F08300" points="126.5 94.89 104.39 117 114.65 117 114.65 124 121.65 124 121.65 114 130.65 114 130.65 124 137.65 124 137.65 117 148.61 117 126.5 94.89"/>
+          </svg>
+        </div>
+        <div class="bubble">
+          <p>友だち追加ありがとうございます！<br>お家のこと（屋根・外壁塗装・ひび補修・リフォームなど）なんでもお気軽にチャットでご相談ください。</p>
+          <p>まずは下記より現在のご状況をお聞かせください。ぴったりのご案内をお届けいたします！</p>
+        </div>
+      </div>
+
+      <!-- 2通目：3問診断カード（型確定／質問中身は仮案） -->
+      <div class="msg-row">
+        <div class="avatar">
+          <svg viewBox="104.39 94.89 44.22 29.11" width="16" height="11" aria-hidden="true">
+            <polygon fill="#F08300" points="126.5 94.89 104.39 117 114.65 117 114.65 124 121.65 124 121.65 114 130.65 114 130.65 124 137.65 124 137.65 117 148.61 117 126.5 94.89"/>
+          </svg>
+        </div>
+        <div class="diag-card">
+          <div class="diag-top">
+            <div class="diag-top__sub">たった <span>3問</span> で</div>
+            <div class="diag-top__title">ぴったり相談ガイド</div>
+          </div>
+          <div id="diag-box" class="diag-body"></div>
+        </div>
+      </div>
+
+      <div id="reply-log"></div>
+    </div>
+
+    <!-- リッチメニュー（3段構成確定／項目名・応答は仮案） -->
+    <div id="rich-menu" class="rich-menu">
+      <div class="rich-top">
+        <button type="button" onclick="sendRichReply('無料見積もりの流れ', '見積もり・現地調査は無料です。その場で契約は求めませんのでご安心ください。')" class="rich-top__l">
+          <span class="em">見積もり無料</span>
+          <span>契約の強制なし</span>
+        </button>
+        <button type="button" onclick="sendRichReply('写真で相談する', '気になる場所の写真をこのトークへそのままお送りください。確認してお返事します。')" class="rich-top__r">
+          <span class="em">まずは写真だけでもOK</span>
+          <span>トークに送るだけで無料診断</span>
+        </button>
+      </div>
+      <div class="rich-mid">
+        <button type="button" onclick="sendRichReply('無料見積もり', '日程候補かお住まいの地域を教えていただければ、現地確認の調整をいたします。')" class="rich-tile">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1F3A5F" stroke-width="1.8" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>無料見積</span>
+        </button>
+        <button type="button" onclick="sendRichReply('工事の価格の中身', '材料・人工・足場は各社大差なく、宣伝費や経費に差が出ます。料金の目安ページもご案内できます。')" class="rich-tile">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1F3A5F" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9h6M9 13h6M12 9v8"/></svg>
+          <span>価格の中身</span>
+        </button>
+        <button type="button" onclick="sendRichReply('施工事例を見る', '屋根カバー・外壁塗装・シーリング3点工事など、工事前から完成までの写真をご案内します。')" class="rich-tile">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1F3A5F" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><polyline points="21 15 16 10 5 20"/></svg>
+          <span>施工事例</span>
+        </button>
+        <button type="button" onclick="sendRichReply('よくある質問', '費用が変わるとき・保証・対応エリア（国分寺市周辺25km）・ひび補修についてご確認いただけます。')" class="rich-tile">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1F3A5F" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.5-2.5 2-2.5 3.5"/><line x1="12" y1="16.5" x2="12.01" y2="16.5"/></svg>
+          <span>よくある質問</span>
+        </button>
+      </div>
+      <div class="rich-btm">
+        <span>↓ 質問・写真はこちらから</span>
+        <span>受付 9:00〜18:00（月曜定休）</span>
+      </div>
+    </div>
+
+    <div class="line-inputbar">
+      <span aria-hidden="true" style="color:#9ca3af">⌨</span>
+      <div class="line-inputbar__actions">
+        <button type="button" onclick="sendRichReply('写真を送って相談', 'このままお住まいの気になるところの写真を送っていただければ、順番にお返事します。')">👉 質問・写真を送る</button>
+        <button type="button" onclick="toggleRichMenu()" style="color:#e5e7eb">☝ メニュー▾</button>
+      </div>
+      <span style="width:14px" aria-hidden="true"></span>
+    </div>
+  </div>
+
+  <!-- パネル2：TOPボタン3案 -->
+  <div id="panel-top" class="hidden">
+    <div class="tabs3" role="tablist" aria-label="LINEボタン3案">
+      <button type="button" role="tab" aria-selected="true" data-bopt="1" onclick="setBtnOpt('1')" class="tab-btn">案1：深緑ベタ</button>
+      <button type="button" role="tab" aria-selected="false" data-bopt="2" onclick="setBtnOpt('2')" class="tab-btn">案2：淡緑＋枠</button>
+      <button type="button" role="tab" aria-selected="false" data-bopt="3" onclick="setBtnOpt('3')" class="tab-btn">案3：白＋緑帯</button>
+    </div>
+
+    <div class="top-frame">
+      <div class="top-hdr">
+        <div class="top-hdr__brand">
+          <svg viewBox="104.39 94.89 44.22 29.11" width="20" height="14" aria-hidden="true">
+            <polygon fill="#F08300" points="126.5 94.89 104.39 117 114.65 117 114.65 124 121.65 124 121.65 114 130.65 114 130.65 124 137.65 124 137.65 117 148.61 117 126.5 94.89"/>
+          </svg>
+          <span>東京ホームテック合同会社</span>
+        </div>
+        <span id="opt-badge" class="opt-badge">案1（深緑ベタ 5.47:1）</span>
+      </div>
+
+      <div class="top-hero">
+        <p class="top-hero__area">国分寺市とその周辺の戸建てリフォーム</p>
+        <h2 class="top-hero__h1">国分寺市本町の、戸建てリフォームの会社です。</h2>
+        <div class="btn-stack">
+          <div class="tbtn tbtn--form">無料で見積もりを頼む</div>
+          <button type="button" id="hero-line-btn" onclick="switchMainTab('line')" class="tbtn tbtn--line"></button>
+          <div class="tbtn tbtn--tel">
+            <span style="font-size:12px">電話で相談する</span>
+            <span style="font-size:14px">0120-156-559</span>
+          </div>
+        </div>
+        <p class="top-note">※ LINEボタンをタップすると「1. 公式LINE画面」へ切り替わります。</p>
+      </div>
+
+      <div class="fix3">
+        <div class="fix3__item" style="background:#ffffff;border:2px solid #1F2328;color:#1F2328;">電話</div>
+        <button type="button" id="fix-line-btn" onclick="switchMainTab('line')" class="fix3__item" style="cursor:pointer;"></button>
+        <div class="fix3__item" style="background:#1F3A5F;color:#ffffff;">無料見積</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  var currentStep = 1;
+  var ans = { q1: '', q2: '', q3: '' };
+
+  var Q2_OPTIONS = {
+    '屋根・外壁の塗装やカバー': ['おおよその価格の中身を知りたい', '傷み具合を写真で見てもらいたい', '現地で見て無料見積もりしてほしい', 'まだ情報収集中（相談だけ）'],
+    'ひび割れ・雨漏り・補修': ['ひびの直し方・下地処理を知りたい', '応急処置や補修が必要か見てほしい', '写真を送ってまず相談したい', '雨漏りの点検・見積もりを頼みたい'],
+    '他社見積・訪問業者の確認': ['訪問業者に言われた内容が本当か知りたい', '他社の見積書の内容を読み解いてほしい', '金額が高いのか相場を知りたい', '断るべきか第三者の意見がほしい'],
+    '水回り・内装・大家さん相談': ['入居者対応・立ち会いなしの相談', '室内や水回りのリフォームを相談したい', '原状回復・部分補修の見積もりがほしい', 'その他・まずは話を聞いてみたい']
+  };
+
+  function renderDiag() {
+    var box = document.getElementById('diag-box');
+    if (currentStep === 1) {
+      var opts1 = [
+        ['屋根・外壁の塗装やカバー', '屋根・外壁の塗装やカバーを考えている'],
+        ['ひび割れ・雨漏り・補修', 'ひび割れ・雨漏り・補修を相談したい'],
+        ['他社見積・訪問業者の確認', '他社の見積もり・訪問業者の話を確かめたい'],
+        ['水回り・内装・大家さん相談', '水回り・内装・大家さん（賃貸）・その他']
+      ];
+      box.innerHTML =
+        '<div class="diag-qhead"><span class="qbadge">Q1</span><span class="diag-qtxt">どんなことでお役に立てますか？</span></div>' +
+        '<div class="opt-list">' +
+        opts1.map(function (o) {
+          return '<button type="button" onclick="pickQ1(\'' + o[0] + '\')" class="opt-btn">' + o[1] + '</button>';
+        }).join('') +
+        '</div>';
+    } else if (currentStep === 2) {
+      var list2 = Q2_OPTIONS[ans.q1] || [];
+      box.innerHTML =
+        '<div class="diag-meta"><span>選択：' + ans.q1 + '</span><button type="button" onclick="resetDiag()" class="diag-back">戻る</button></div>' +
+        '<div class="diag-qhead"><span class="qbadge">Q2</span><span class="diag-qtxt">いま一番知りたい・希望に合うものは？</span></div>' +
+        '<div class="opt-list">' +
+        list2.map(function (txt) {
+          return '<button type="button" onclick="pickQ2(\'' + txt + '\')" class="opt-btn">' + txt + '</button>';
+        }).join('') +
+        '</div>';
+    } else if (currentStep === 3) {
+      var list3 = ['国分寺市・その周辺（約25km圏内）', '対応エリアに入るか分からない（確認したい）'];
+      box.innerHTML =
+        '<div class="diag-meta"><span>Q2まで回答済み</span><button type="button" onclick="resetDiag()" class="diag-back">最初から</button></div>' +
+        '<div class="diag-qhead"><span class="qbadge">Q3</span><span class="diag-qtxt">お住まい・物件の場所を教えてください</span></div>' +
+        '<div class="opt-list">' +
+        list3.map(function (txt) {
+          return '<button type="button" onclick="pickQ3(\'' + txt + '\')" class="opt-btn">' + txt + '</button>';
+        }).join('') +
+        '</div>';
+    } else {
+      var guide = '「無料見積もり」「料金の目安」ページ';
+      if (ans.q1.indexOf('他社') >= 0) guide = '「他社見積もり読み解き」「訪問業者確認」ページ';
+      else if (ans.q2.indexOf('価格') >= 0) guide = '「工事の価格の中身」ページ';
+      else if (ans.q2.indexOf('ひび') >= 0 || ans.q1.indexOf('ひび') >= 0) guide = '「外壁のひび・下地処理ガイド」ページ';
+      box.innerHTML =
+        '<div class="diag-result">' +
+        '  <div class="diag-result__t">診断完了：おすすめの案内</div>' +
+        '  <p style="margin:0 0 5px">まずは <strong>' + guide + '</strong> が参考になります。</p>' +
+        '  <p style="margin:0;color:#5b6168">このままトークへ<strong>気になる箇所の写真</strong>を送っていただければ、無料で確認してお返事します（契約の強制はありません）。</p>' +
+        '</div>' +
+        '<button type="button" onclick="resetDiag()" class="diag-reset">最初からやり直す</button>';
+    }
+  }
+
+  function pickQ1(v) { ans.q1 = v; currentStep = 2; renderDiag(); }
+  function pickQ2(v) { ans.q2 = v; currentStep = 3; renderDiag(); }
+  function pickQ3(v) { ans.q3 = v; currentStep = 4; renderDiag(); }
+  function resetDiag() { currentStep = 1; ans = { q1: '', q2: '', q3: '' }; renderDiag(); }
+
+  function sendRichReply(title, body) {
+    var log = document.getElementById('reply-log');
+    log.innerHTML =
+      '<div class="msg-row is-user"><div class="bubble-user">' + title + '</div></div>' +
+      '<div class="msg-row"><div class="avatar" style="font-size:10px;font-weight:700;color:#F08300;">家</div>' +
+      '<div class="bubble">' + body + '</div></div>';
+    var ta = document.getElementById('talk-area');
+    ta.scrollTop = ta.scrollHeight;
+  }
+
+  function toggleRichMenu() {
+    document.getElementById('rich-menu').classList.toggle('hidden');
+  }
+
+  function toggleTalkTheme() {
+    document.getElementById('talk-area').classList.toggle('is-light');
+  }
+
+  function switchMainTab(name) {
+    var isLine = name === 'line';
+    document.getElementById('panel-line').classList.toggle('hidden', !isLine);
+    document.getElementById('panel-top').classList.toggle('hidden', isLine);
+    document.getElementById('mtab-line').setAttribute('aria-selected', isLine ? 'true' : 'false');
+    document.getElementById('mtab-top').setAttribute('aria-selected', !isLine ? 'true' : 'false');
+  }
+
+  function setBtnOpt(n) {
+    document.querySelectorAll('[data-bopt]').forEach(function (b) {
+      b.setAttribute('aria-selected', b.getAttribute('data-bopt') === n ? 'true' : 'false');
+    });
+    var heroBtn = document.getElementById('hero-line-btn');
+    var fixBtn = document.getElementById('fix-line-btn');
+    var badge = document.getElementById('opt-badge');
+    var chatSvg = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex-shrink:0"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>';
+
+    if (n === '1') {
+      badge.textContent = '案1（深緑ベタ 5.47:1）';
+      heroBtn.style.cssText = 'background:#067A34;color:#ffffff;border:none;';
+      heroBtn.innerHTML = chatSvg + '<div style="text-align:left;line-height:1.25"><span style="display:block;font-size:12.5px;font-weight:700">LINEで相談する</span><span style="display:block;font-size:10.5px;font-weight:400">写真を送ってそのまま相談</span></div>';
+      fixBtn.style.cssText = 'background:#067A34;color:#ffffff;border:none;cursor:pointer;';
+      fixBtn.textContent = 'LINE相談';
+    } else if (n === '2') {
+      badge.textContent = '案2（淡緑＋枠 6.78:1）';
+      heroBtn.style.cssText = 'background:#EDF9F1;color:#05642A;border:2px solid #067A34;';
+      heroBtn.innerHTML = '<span style="width:24px;height:24px;border-radius:50%;background:#06C755;color:#fff;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0">' + chatSvg + '</span><div style="text-align:left;line-height:1.25"><span style="display:block;font-size:12.5px;font-weight:700">LINEで相談する</span><span style="display:block;font-size:10.5px">写真を送ってそのまま相談</span></div>';
+      fixBtn.style.cssText = 'background:#EDF9F1;color:#05642A;border:2px solid #067A34;cursor:pointer;';
+      fixBtn.textContent = 'LINE相談';
+    } else {
+      badge.textContent = '案3（白＋緑帯 15.8:1）';
+      heroBtn.style.cssText = 'background:#ffffff;color:#1F2328;border:2px solid #067A34;border-left:6px solid #06C755;';
+      heroBtn.innerHTML = '<span style="color:#056B2E;display:inline-flex">' + chatSvg + '</span><div style="text-align:left;line-height:1.25"><span style="display:block;font-size:12.5px;font-weight:700;color:#1F2328">LINEで相談する</span><span style="display:block;font-size:10.5px;font-weight:700;color:#056B2E">写真を送ってそのまま相談</span></div>';
+      fixBtn.style.cssText = 'background:#ffffff;color:#056B2E;border:2px solid #067A34;cursor:pointer;';
+      fixBtn.textContent = 'LINE相談';
+    }
+  }
+
+  renderDiag();
+  setBtnOpt('1');
+</script>
+</body>
+</html>

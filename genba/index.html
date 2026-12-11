@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="format-detection" content="telephone=no">
+<title>工事の進み具合 | 東京ホームテック合同会社</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #F7F6F3;
+    color: #1F2328;
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "BIZ UDPGothic", "Meiryo", sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: hidden;
+  }
+  /* サイト共通白ヘッダー */
+  .site-head {
+    background: #FFFFFF;
+    border-bottom: 1px solid #DADDE1;
+    height: 56px;
+  }
+  .site-head__inner {
+    max-width: 560px;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .brand__name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1F2328;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .kari-badge {
+    font-size: 12px;
+    font-weight: 700;
+    color: #5B6168;
+    background: #F4F5F6;
+    border: 1px solid #DADDE1;
+    border-radius: 4px;
+    padding: 2px 8px;
+    white-space: nowrap;
+  }
+  /* 最上部タイトル帯（白地・スッキリ構成） */
+  .title-band {
+    background: #FFFFFF;
+    border-bottom: 1px solid #DADDE1;
+  }
+  .title-band__inner {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 16px 16px 18px;
+  }
+  .title-band h1 {
+    margin: 0 0 6px;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #1F2328;
+  }
+  .title-work {
+    margin: 0 0 6px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #1F3A5F;
+    line-height: 1.45;
+  }
+  .title-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    font-size: 12.5px;
+    color: #5B6168;
+    margin: 0;
+  }
+  /* 本文ラッパー */
+  .wrap {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 18px 14px 40px;
+  }
+  .sec-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 22px 0 10px;
+  }
+  .sec-head--first { margin-top: 0; }
+  .sec-h {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 0;
+    padding-left: 12px;
+    border-left: 5px solid #1F3A5F;
+    color: #1F2328;
+  }
+  .today-pill {
+    background: #1F3A5F;
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .card {
+    background: #FFFFFF;
+    border: 1px solid #DADDE1;
+    border-radius: 12px;
+    padding: 16px;
+  }
+  /* ① 全体の流れ */
+  .flow-top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .flow-title {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #5B6168;
+  }
+  .flow-days {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #1F2328;
+    margin-top: 2px;
+  }
+  .flow-pct {
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1;
+    color: #1F3A5F;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .flow-pct small {
+    font-size: 16px;
+    margin-left: 2px;
+  }
+  .bar1 {
+    height: 16px;
+    background: #E6ECF3;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar1__fill {
+    display: block;
+    width: 33%;
+    height: 100%;
+    background: #1F3A5F;
+    border-radius: 999px;
+  }
+  .bar-ends {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+    color: #5B6168;
+    margin: 6px 0 14px;
+  }
+  .map-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #5B6168;
+    margin: 0 0 8px;
+    padding-top: 12px;
+    border-top: 1px solid #DADDE1;
+  }
+  .step-map {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .mcell {
+    border-radius: 8px;
+    padding: 8px 9px;
+    border: 1px solid #DADDE1;
+    background: #FFFFFF;
+    min-width: 0;
+  }
+  .mcell--done {
+    background: #F4F5F6;
+    border-color: #DADDE1;
+    color: #5B6168;
+  }
+  .mcell--now {
+    background: #E6ECF3;
+    border: 1.5px solid #1F3A5F;
+    border-left: 5px solid #1F3A5F;
+    color: #1F2328;
+  }
+  .mcell__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+  .mcell__no {
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 700;
+    background: #FFFFFF;
+    border: 1px solid #DADDE1;
+    color: #5B6168;
+  }
+  .mcell--done .mcell__no {
+    background: #E2E5E9;
+    border-color: #E2E5E9;
+    color: #1F2328;
+  }
+  .mcell--now .mcell__no {
+    background: #1F3A5F;
+    border-color: #1F3A5F;
+    color: #FFFFFF;
+  }
+  .mcell__tag {
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .mcell__tag--done { color: #5B6168; }
+  .mcell__tag--now {
+    background: #1F3A5F;
+    color: #FFFFFF;
+    padding: 1px 8px;
+    border-radius: 999px;
+  }
+  .mcell__name {
+    font-size: 13px;
+    line-height: 1.35;
+  }
+  .mcell--now .mcell__name { font-weight: 700; }
+  /* ② 今日の作業 */
+  .today-card {
+    background: #FFFFFF;
+    border: 1.5px solid #C5D1E0;
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .today-work {
+    margin: 0 0 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #DADDE1;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #1F2328;
+  }
+  .ppl-block {
+    background: #F4F5F6;
+    border: 1px solid #DADDE1;
+    border-radius: 10px;
+    padding: 11px 12px;
+  }
+  .ppl-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .ppl-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #5B6168;
+  }
+  .ppl-main {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ppl-icons {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+  }
+  .man-ico { display: inline-flex; }
+  .ppl-num {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1F3A5F;
+    font-variant-numeric: tabular-nums;
+  }
+  .ppl-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .role-pill {
+    background: #FFFFFF;
+    border: 1px solid #DADDE1;
+    color: #1F2328;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .ask-sec { margin-top: 14px; }
+  .ask-sec__title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #9A3E0A;
+    margin: 0 0 8px;
+  }
+  .ask-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .ask-card {
+    background: #FDF3EC;
+    border: 1px solid #F3C6A5;
+    border-left: 5px solid #9A3E0A;
+    border-radius: 10px;
+    padding: 11px 12px;
+  }
+  .ask-head {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 4px;
+  }
+  .ask-ico {
+    color: #9A3E0A;
+    display: inline-flex;
+  }
+  .ask-tag {
+    background: #9A3E0A;
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 1px 8px;
+    border-radius: 6px;
+  }
+  .ask-main {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: #1F2328;
+    line-height: 1.5;
+  }
+  .ask-reason {
+    margin: 3px 0 0;
+    font-size: 13px;
+    color: #5B6168;
+    line-height: 1.5;
+  }
+  /* ③ これからの予定（横並び2列） */
+  .nx-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 340px) {
+    .nx-grid { grid-template-columns: 1fr; }
+  }
+  .nx-card {
+    background: #FFFFFF;
+    border: 1px solid #DADDE1;
+    border-radius: 10px;
+    padding: 11px 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .nx-card__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    padding-bottom: 6px;
+    margin-bottom: 7px;
+    border-bottom: 1px solid #DADDE1;
+  }
+  .nx-day {
+    background: #1F3A5F;
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 5px;
+    white-space: nowrap;
+  }
+  .nx-date {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #5B6168;
+  }
+  .nx-work {
+    margin: 0 0 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.45;
+    color: #1F2328;
+  }
+  .nx-ppl {
+    font-size: 13px;
+    color: #5B6168;
+    line-height: 1.45;
+  }
+  .nx-cnt {
+    font-weight: 700;
+    color: #1F3A5F;
+    margin-right: 5px;
+  }
+  .nx-det {
+    font-size: 12.5px;
+    color: #5B6168;
+    display: block;
+  }
+  /* ④ 電話ボタン（step2.css 統一：白地×墨2px枠） */
+  .tel-card {
+    margin-top: 22px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #FFFFFF;
+    border: 2px solid #1F2328;
+    border-radius: 8px;
+    padding: 14px 16px;
+    text-decoration: none;
+    color: #1F2328;
+  }
+  .tel-ico {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #1F3A5F;
+    color: #FFFFFF;
+    display: grid;
+    place-items: center;
+    flex: none;
+  }
+  .tel-info {
+    flex: 1;
+    min-width: 0;
+  }
+  .tel-lbl {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #5B6168;
+  }
+  .tel-num {
+    display: block;
+    font-size: 23px;
+    font-weight: 700;
+    color: #1F2328;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.25;
+  }
+  .tel-hours {
+    display: block;
+    font-size: 12.5px;
+    color: #5B6168;
+    margin-top: 2px;
+  }
+  /* ⑤ 注意書きフッター */
+  .note-foot {
+    margin-top: 16px;
+    padding: 12px 14px;
+    background: #FFFFFF;
+    border: 1px solid #DADDE1;
+    border-radius: 10px;
+    font-size: 13px;
+    color: #5B6168;
+    line-height: 1.65;
+  }
+  .note-foot p { margin: 0; }
+  .note-foot .corp {
+    margin-top: 6px;
+    font-weight: 700;
+    color: #1F2328;
+  }
+</style>
+</head>
+<body>
+<div style="background:#1F3A5F;color:#FFFFFF;padding:8px 14px;font-size:13px;line-height:1.5;font-family:'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;"><a href="../" style="color:#FFFFFF;font-weight:700;text-decoration:none;">← 確認ページ一覧へ戻る</a></div>
+
+<header class="site-head">
+  <div class="site-head__inner">
+    <div class="brand">
+      <svg width="26" height="17" viewBox="104.39 94.89 44.22 29.11" aria-hidden="true" focusable="false">
+        <polygon fill="#F08300" points="126.5 94.89 104.39 117 114.65 117 114.65 124 121.65 124 121.65 114 130.65 114 130.65 124 137.65 124 137.65 117 148.61 117 126.5 94.89"/>
+      </svg>
+      <span class="brand__name">東京ホームテック合同会社</span>
+    </div>
+    <span class="kari-badge">【仮】見本</span>
+  </div>
+</header>
+
+<section class="title-band" aria-label="工事の概要">
+  <div class="title-band__inner">
+    <h1>工事の進み具合</h1>
+    <p class="title-work">屋根の重ね張り（カバー工法）</p>
+    <p class="title-meta">
+      <span>工期 12月4日〜12月15日（予定）</span>
+      <span>12月9日 12:30 更新</span>
+    </p>
+  </div>
+</section>
+
+<main class="wrap">
+  <!-- ① 全体の流れ -->
+  <div class="sec-head sec-head--first">
+    <h2 class="sec-h">全体の流れ</h2>
+  </div>
+  <section class="card" aria-label="全体の流れ">
+    <div class="flow-top">
+      <div>
+        <span class="flow-title">いまの進み具合（作業日ベース）</span>
+        <span class="flow-days">完了 3日 / 全9作業日</span>
+      </div>
+      <div class="flow-pct">33<small>％</small></div>
+    </div>
+
+    <div class="bar1" role="progressbar" aria-valuenow="33" aria-valuemin="0" aria-valuemax="100" aria-label="全体の進み具合 33％">
+      <span class="bar1__fill"></span>
+    </div>
+    <div class="bar-ends"><span>12/4 着工</span><span>12/15 完了予定</span></div>
+
+    <p class="map-label">工程の流れ（全8工程）</p>
+    <ol class="step-map">
+      <li class="mcell mcell--done"><div class="mcell__top"><span class="mcell__no">✓</span><span class="mcell__tag mcell__tag--done">済</span></div><div class="mcell__name">足場を組む</div></li>
+      <li class="mcell mcell--done"><div class="mcell__top"><span class="mcell__no">✓</span><span class="mcell__tag mcell__tag--done">済</span></div><div class="mcell__name">古い板金を外す</div></li>
+      <li class="mcell mcell--done"><div class="mcell__top"><span class="mcell__no">✓</span><span class="mcell__tag mcell__tag--done">済</span></div><div class="mcell__name">防水シートを敷く</div></li>
+      <li class="mcell mcell--done"><div class="mcell__top"><span class="mcell__no">✓</span><span class="mcell__tag mcell__tag--done">済</span></div><div class="mcell__name">端の部材を付ける</div></li>
+      <li class="mcell mcell--now"><div class="mcell__top"><span class="mcell__no">5</span><span class="mcell__tag mcell__tag--now">今日</span></div><div class="mcell__name">新しい屋根材を張る</div></li>
+      <li class="mcell"><div class="mcell__top"><span class="mcell__no">6</span></div><div class="mcell__name">てっぺんの板金</div></li>
+      <li class="mcell"><div class="mcell__top"><span class="mcell__no">7</span></div><div class="mcell__name">仕上げ・点検</div></li>
+      <li class="mcell"><div class="mcell__top"><span class="mcell__no">8</span></div><div class="mcell__name">足場を外す</div></li>
+    </ol>
+  </section>
+
+  <!-- ② 今日の作業 -->
+  <div class="sec-head">
+    <h2 class="sec-h">今日の作業</h2>
+    <span class="today-pill">今日 12/9（水）</span>
+  </div>
+  <section class="today-card" aria-label="今日の作業">
+    <p class="today-work">新しい屋根材を張る</p>
+
+    <div class="ppl-block">
+      <div class="ppl-head">
+        <span class="ppl-label">入っている人</span>
+        <div class="ppl-main">
+          <div class="ppl-icons" aria-hidden="true">
+            <span class="man-ico"><svg viewBox="0 0 20 24" width="16" height="19"><circle cx="10" cy="5.5" r="3.5" fill="#1F2328"/><path d="M3 21c0-4.2 3.1-7 7-7s7 2.8 7 7Z" fill="#1F2328"/></svg></span>
+            <span class="man-ico"><svg viewBox="0 0 20 24" width="16" height="19"><circle cx="10" cy="5.5" r="3.5" fill="#1F2328"/><path d="M3 21c0-4.2 3.1-7 7-7s7 2.8 7 7Z" fill="#1F2328"/></svg></span>
+            <span class="man-ico"><svg viewBox="0 0 20 24" width="16" height="19"><circle cx="10" cy="5.5" r="3.5" fill="#1F3A5F"/><path d="M3 21c0-4.2 3.1-7 7-7s7 2.8 7 7Z" fill="#1F3A5F"/></svg></span>
+          </div>
+          <span class="ppl-num">3人</span>
+        </div>
+      </div>
+      <div class="ppl-pills">
+        <span class="role-pill">屋根の職人2</span>
+        <span class="role-pill">現場の担当1</span>
+      </div>
+    </div>
+
+    <div class="ask-sec">
+      <p class="ask-sec__title">今日のお願い・ご注意</p>
+      <div class="ask-grid">
+        <div class="ask-card">
+          <div class="ask-head">
+            <span class="ask-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></span>
+            <span class="ask-tag">洗濯物</span>
+          </div>
+          <p class="ask-main">洗濯物は、今日は家の中に干してください</p>
+          <p class="ask-reason">屋根から細かいごみが落ちることがあります</p>
+        </div>
+        <div class="ask-card">
+          <div class="ask-head">
+            <span class="ask-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span>
+            <span class="ask-tag">作業音</span>
+          </div>
+          <p class="ask-main">日中は、屋根の上で金属を打ちつける音が出ます</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ③ これからの予定（次の2日分） -->
+  <div class="sec-head">
+    <h2 class="sec-h">これからの予定</h2>
+  </div>
+  <section class="nx-grid" aria-label="これからの予定">
+    <div class="nx-card">
+      <div class="nx-card__head"><span class="nx-day">明日</span><span class="nx-date">12/10（木）</span></div>
+      <p class="nx-work">新しい屋根材を張る（つづき）</p>
+      <div class="nx-ppl"><span class="nx-cnt">3人</span><span class="nx-det">屋根の職人2・現場の担当1</span></div>
+    </div>
+    <div class="nx-card">
+      <div class="nx-card__head"><span class="nx-day">明後日</span><span class="nx-date">12/11（金）</span></div>
+      <p class="nx-work">てっぺんの板金を付ける</p>
+      <div class="nx-ppl"><span class="nx-cnt">2人</span><span class="nx-det">屋根の職人</span></div>
+    </div>
+  </section>
+
+  <!-- ④ 電話ボタン（step2.css 統一：白地×墨2px枠） -->
+  <a class="tel-card" href="tel:0120156559">
+    <span class="tel-ico" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    </span>
+    <span class="tel-info">
+      <span class="tel-lbl">お電話でのお問い合わせ</span>
+      <span class="tel-num">0120-156-559</span>
+      <span class="tel-hours">受付 9:00〜18:00（月曜・年末年始はお休み）</span>
+    </span>
+  </a>
+
+  <!-- ⑤ 注意書き -->
+  <footer class="note-foot">
+    <p>このページは、QRコードをお持ちの方なら見られます。工事が終わって1か月ほどで見られなくなります（2027年1月15日まで・【仮】）。</p>
+    <p class="corp">東京ホームテック合同会社</p>
+  </footer>
+</main>
+</body>
+</html>

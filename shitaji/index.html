@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<!--
+  ======================================================================
+  引き継ぎメタ情報（他AI・エージェント向け）
+  - ページ名: 外壁のひび割れ・下地処理 基礎ガイド（/shitaji/）
+  - ステータス: 暫定確定（2026-12-09／冒頭CTA削除確定・仕上げ写真3枠は【仮】状態）
+  - 会社名: 東京ホームテック合同会社（※「株式会社」厳禁）
+  - 導線規定: 冒頭（前提直下）に相談ボタンは置かず、下部CTAで案内する
+  - 実写真候補パス:
+      photo-materials/web/mat-shitaji-siding-01-1280.webp（サイディング補修跡）
+      photo-materials/web/mat-shitaji-mortar-01-1280.webp（モルタル肌合わせ）
+  - サイト本体パス: site_v2/shitaji/index.html
+  ======================================================================
+-->
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="format-detection" content="telephone=no">
+<title>外壁のひび割れ・下地処理 基礎ガイド｜東京ホームテック合同会社（暫定確定・引き継ぎ版）</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: #ffffff;
+    color: #1f2328;
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", "Meiryo", sans-serif;
+    font-size: 16px;
+    line-height: 1.8;
+  }
+  a { color: inherit; }
+  .nw { white-space: nowrap; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+  .narrow { max-width: 760px; margin: 0 auto; }
+
+  /* ヘッダー */
+  .site-header {
+    background: #ffffff;
+    border-bottom: 1px solid #dadde1;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 58px;
+    padding: 8px 0;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    color: #1f2328;
+    font-size: 15px;
+    min-width: 0;
+  }
+  .brand__mark { width: 26px; height: 18px; flex-shrink: 0; }
+  .header-tel {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: #1f2328;
+    border: 1.5px solid #1f2328;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    background: #ffffff;
+    white-space: nowrap;
+  }
+  .header-tel__sub { display: none; font-size: 11px; font-weight: 400; color: #5b6168; }
+  @media (min-width: 640px) {
+    .header-tel__sub { display: inline; }
+  }
+
+  /* ページ本文 */
+  .page-head { padding: 28px 0 24px; background: #ffffff; border-bottom: 1px solid #dadde1; }
+  .page-head__title { font-size: clamp(1.45rem, 4vw, 1.85rem); line-height: 1.35; margin: 0 0 10px; }
+  .page-head__lead { margin: 0; color: #5b6168; }
+  .sec { padding: 32px 0; border-bottom: 1px solid #dadde1; }
+  .h2 { font-size: 1.25rem; line-height: 1.45; margin: 0 0 16px; color: #1f2328; }
+
+  .shitaji-scope .premise-box { background: #FDF3EC; border: 1.5px solid #F3C6A5; border-radius: 12px; padding: 16px; margin-top: 20px; }
+  .shitaji-scope .premise-box__title { margin: 0 0 12px; font-size: 16px; font-weight: 700; color: #9A3E0A; }
+  .shitaji-scope .premise-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .shitaji-scope .premise-card { background: #FFFFFF; border: 1px solid #F3D4BD; border-radius: 8px; padding: 14px; }
+  .shitaji-scope .premise-card h2 { margin: 0 0 6px; font-size: 16px; color: #9A3E0A; font-weight: 700; }
+  .shitaji-scope .premise-card p { margin: 0; font-size: 14px; line-height: 1.7; }
+
+  .shitaji-scope .ruler-card { background: #F4F5F6; border: 1px solid #DADDE1; border-radius: 12px; padding: 16px; }
+  .shitaji-scope .ruler-note { margin: 0 0 12px; font-size: 14px; font-weight: 700; color: #5B6168; }
+  .shitaji-scope .ruler-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .shitaji-scope .crack-lv { background: #FFFFFF; border: 1px solid #DADDE1; border-radius: 8px; padding: 12px; text-align: center; }
+  .shitaji-scope .crack-lv__bar { background: #F8FAFC; border: 1px solid #DADDE1; border-radius: 6px; height: 26px; display: flex; align-items: center; justify-content: center; margin-bottom: 8px; }
+  .shitaji-scope .crack-lv__head { font-size: 15px; font-weight: 700; color: #1F3A5F; }
+  .shitaji-scope .crack-lv__sub { font-size: 13px; color: #5B6168; margin-top: 4px; }
+
+  .shitaji-scope .wall-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+  .shitaji-scope .wtab { appearance: none; background: #FFFFFF; border: 2px solid #1F3A5F; border-radius: 8px; padding: 12px 6px; font-size: 14px; font-weight: 700; color: #1F3A5F; cursor: pointer; min-height: 48px; }
+  .shitaji-scope .wtab[aria-selected="true"] { background: #1F3A5F; color: #FFFFFF; }
+  .shitaji-scope .wall-panel { display: none; }
+  .shitaji-scope .wall-panel.is-active { display: block; }
+
+  .shitaji-scope .okng-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 14px; }
+  .shitaji-scope .ok-card { background: #ECFDF5; border: 1px solid #BBF7D0; border-radius: 10px; padding: 14px; }
+  .shitaji-scope .ok-card h3 { margin: 0 0 8px; font-size: 16px; color: #166534; }
+  .shitaji-scope .ng-card { background: #FEF2F2; border: 1px solid #FECACA; border-radius: 10px; padding: 14px; }
+  .shitaji-scope .ng-card h3 { margin: 0 0 8px; font-size: 16px; color: #991B1B; }
+  .shitaji-scope .ok-card ul, .shitaji-scope .ng-card ul { margin: 0; padding-left: 18px; font-size: 15px; list-style: disc; }
+  .shitaji-scope .ok-card li + li, .shitaji-scope .ng-card li + li { margin-top: 4px; }
+
+  .shitaji-scope .finish-card { background: #FFFFFF; border: 1px solid #DADDE1; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+  .shitaji-scope .finish-card h4 { margin: 0 0 6px; font-size: 16px; color: #1F3A5F; }
+  .shitaji-scope .finish-card p { margin: 0; font-size: 15px; }
+  .ph {
+    border: 1.5px dashed #8a8f96;
+    background: #f4f5f6;
+    border-radius: 8px;
+    aspect-ratio: 3 / 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #5b6168;
+  }
+  .shitaji-scope .metal-note { margin-top: 14px; background: #F4F5F6; border: 1px dashed #8A8F96; border-radius: 8px; padding: 12px 14px; font-size: 14px; color: #5B6168; }
+  .more-wrap { margin-top: 16px; }
+  .more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+    color: #1F3A5F;
+    text-decoration: none;
+    border-bottom: 1.5px solid #1F3A5F;
+    padding-bottom: 2px;
+  }
+
+  @media (min-width: 768px) {
+    .shitaji-scope .premise-grid { grid-template-columns: 1fr 1fr; }
+    .shitaji-scope .ruler-grid { grid-template-columns: repeat(3, 1fr); }
+    .shitaji-scope .okng-grid { grid-template-columns: 1fr 1fr; }
+    .shitaji-scope .finish-card { flex-direction: row; align-items: center; }
+    .shitaji-scope .finish-card .ph { width: 220px; flex-shrink: 0; }
+  }
+
+  /* 下部共通CTA */
+  .cta-sec { background: #eef0f3; padding: 36px 0; }
+  .cta-title { text-align: center; font-size: 1.25rem; margin: 0 0 14px; color: #1f2328; }
+  .promise3 {
+    list-style: none;
+    padding: 0;
+    margin: 0 auto 22px;
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.95rem;
+  }
+  .promise3 li { display: flex; align-items: center; gap: 8px; }
+  .btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+  .btn-item { width: 100%; max-width: 300px; text-align: center; }
+  .btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    width: 100%;
+    min-height: 56px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+  }
+  .btn--form { background: #1F3A5F; color: #ffffff; flex-direction: row; gap: 8px; }
+  .btn--tel { background: #ffffff; color: #1F2328; border: 2px solid #1F2328; }
+  .btn__top { display: inline-flex; align-items: center; gap: 6px; font-size: 0.92rem; }
+  .btn__num { font-size: 1.15rem; letter-spacing: .02em; }
+  .note { margin: 6px 0 0; font-size: 0.82rem; color: #5b6168; }
+
+  /* フッター */
+  .site-footer { background: #1f2328; color: #e8eaed; padding: 32px 0 40px; font-size: 0.88rem; }
+  .footer-brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 1rem; margin: 0 0 12px; }
+  .footer-info p { margin: 0 0 4px; color: #cfd4da; }
+  .footer-info a { color: #ffffff; }
+  .icon { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+</style>
+</head>
+<body>
+<div style="background:#1F3A5F;color:#FFFFFF;padding:8px 14px;font-size:13px;line-height:1.5;font-family:'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;"><a href="../" style="color:#FFFFFF;font-weight:700;text-decoration:none;">← 確認ページ一覧へ戻る</a></div>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-tel" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22 6 12 13 2 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></symbol>
+  <symbol id="logo-mark" viewBox="104.39 94.89 44.22 29.11"><polygon fill="#F08300" points="126.5 94.89 104.39 117 114.65 117 114.65 124 121.65 124 121.65 114 130.65 114 130.65 124 137.65 124 137.65 117 148.61 117 126.5 94.89"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="#main">
+      <svg class="brand__mark" aria-hidden="true" focusable="false"><use href="#logo-mark"></use></svg>
+      <span>東京ホームテック合同会社</span>
+    </a>
+    <a class="header-tel" href="tel:0120156559" aria-label="電話をかける 0120-156-559">
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-tel"></use></svg>
+      <span class="nw">0120-156-559</span>
+      <span class="header-tel__sub">受付 9:00〜18:00（月曜休）</span>
+    </a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-head shitaji-scope">
+    <div class="wrap narrow">
+      <h1 class="page-head__title">外壁のひび割れ・<wbr>下地処理 基礎ガイド</h1>
+      <p class="page-head__lead">ひびの直し方は「壁の種類」と「状況」で変わります。工事の前に知っておいてほしい前提と、素材ごとの違いをまとめました。</p>
+      <div class="premise-box">
+        <p class="premise-box__title">工事の前に知っておいてほしい2つの前提</p>
+        <div class="premise-grid">
+          <div class="premise-card">
+            <h2>① 元の新品状態に戻るものではありません</h2>
+            <p>ひび補修や下地処理は「雨水の浸入を止めて建物を守る」ための処置です。割れる前の新品の壁へ巻き戻す工事ではない点をご理解いただいたうえで進めます。</p>
+          </div>
+          <div class="premise-card">
+            <h2>② 施工によって、修正後の「筋」が分かることがあります</h2>
+            <p>同じひびに見えても場所や動きで最適な処置は変わります。防水や強度を優先した補修では、塗装後も光の加減で修正の筋や跡が分かる場合があります。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec shitaji-scope" aria-labelledby="sj-ruler">
+    <div class="wrap narrow">
+      <h2 class="h2" id="sj-ruler">まず「ひびの幅」の目安</h2>
+      <div class="ruler-card">
+        <p class="ruler-note">※幅はあくまで目安です。同じ幅でも「動くひびか」「下地が浮いているか」など現場の状況によって処置方法が変わります。</p>
+        <div class="ruler-grid">
+          <div class="crack-lv">
+            <div class="crack-lv__bar"><svg width="120" height="14" viewBox="0 0 120 14" aria-hidden="true"><line x1="8" y1="7" x2="112" y2="7" stroke="#1F3A5F" stroke-width="0.8"/></svg></div>
+            <div class="crack-lv__head">0.3mm未満（髪の毛ほど）</div>
+            <div class="crack-lv__sub">表層中心。下塗り材や補修材でカバー</div>
+          </div>
+          <div class="crack-lv">
+            <div class="crack-lv__bar"><svg width="120" height="14" viewBox="0 0 120 14" aria-hidden="true"><line x1="8" y1="7" x2="112" y2="7" stroke="#D96B27" stroke-width="2.2"/></svg></div>
+            <div class="crack-lv__head">0.3〜1.0mm（名刺が入る）</div>
+            <div class="crack-lv__sub">浸水リスク大。樹脂注入やシール補修</div>
+          </div>
+          <div class="crack-lv">
+            <div class="crack-lv__bar"><svg width="120" height="14" viewBox="0 0 120 14" aria-hidden="true"><line x1="8" y1="7" x2="112" y2="7" stroke="#991B1B" stroke-width="4.4"/></svg></div>
+            <div class="crack-lv__head">1.0mm超・欠け・浮き</div>
+            <div class="crack-lv__sub">Uカット・部分張り替え・断面修復を検討</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec shitaji-scope" aria-labelledby="sj-walls">
+    <div class="wrap narrow">
+      <h2 class="h2" id="sj-walls">外壁の種類ごとの<wbr>「正しい処理 / 避ける処理」</h2>
+      <div class="wall-tabs" role="tablist" aria-label="外壁の種類切替">
+        <button class="wtab" type="button" role="tab" aria-selected="true" data-wall="siding">サイディング</button>
+        <button class="wtab" type="button" role="tab" aria-selected="false" data-wall="mortar">モルタル</button>
+        <button class="wtab" type="button" role="tab" aria-selected="false" data-wall="rc">コンクリート</button>
+      </div>
+
+      <div class="wall-panel is-active" data-panel="siding">
+        <div class="okng-grid">
+          <div class="ok-card">
+            <h3>○ 正しい処理の例（窯業系）</h3>
+            <ul>
+              <li>目地は底面にくっつけない「2面接着」で打ち替え</li>
+              <li>下塗りは専用サーフェーサー・エポキシ系シーラー</li>
+              <li>貫通割れや大きな反りはボードの部分張り替えを検討</li>
+            </ul>
+          </div>
+          <div class="ng-card">
+            <h3>× 避けるべき処理</h3>
+            <ul>
+              <li>厚い弾性フィラー（蓄熱・水蒸気で膨れの原因）</li>
+              <li>溝を掘るUカット（薄いボードが割れる）</li>
+              <li>難付着ボード・直貼り工法の見落とし</li>
+            </ul>
+          </div>
+        </div>
+        <div class="finish-card">
+          <div class="ph" role="img" aria-label="【仮】写真：サイディング補修後の見た目">【仮】写真：サイディング補修後の見た目</div>
+          <div>
+            <h4>仕上がりの目安（補修の筋について）</h4>
+            <p>パテやシーリングで補修した箇所は、塗装後も光の当たり方によってわずかに筋や質感差が分かる場合があります。割れが大きい場合は部分張り替えも含め状況に合わせてご説明します。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="wall-panel" data-panel="mortar">
+        <div class="okng-grid">
+          <div class="ok-card">
+            <h3>○ 正しい処理の例（モルタル）</h3>
+            <ul>
+              <li>塗る前に壁を叩く「打診」で浮きの有無を確認</li>
+              <li>細かいひびは下地強化＋微弾性フィラーで追従</li>
+              <li>補修跡を周囲の模様に馴染ませる「肌合わせ」を実施</li>
+            </ul>
+          </div>
+          <div class="ng-card">
+            <h3>× 避けるべき処理</h3>
+            <ul>
+              <li>浮いたモルタルの上からそのまま塗る（剥落の危険）</li>
+              <li>深く削りすぎて中のラス網や防水紙を傷つける</li>
+              <li>肌合わせをせず平らな補修跡を残す</li>
+            </ul>
+          </div>
+        </div>
+        <div class="finish-card">
+          <div class="ph" role="img" aria-label="【仮】写真：モルタル肌合わせ後の見た目">【仮】写真：モルタル肌合わせ後の見た目</div>
+          <div>
+            <h4>仕上がりの目安（補修の筋について）</h4>
+            <p>周囲の凹凸に合わせる肌合わせでできる限り目立ちにくくしますが、Uカットなど深いひびの補修では、施工後に修正の筋がうっすら分かることがあります。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="wall-panel" data-panel="rc">
+        <div class="okng-grid">
+          <div class="ok-card">
+            <h3>○ 正しい処理の例（コンクリート／RC）</h3>
+            <ul>
+              <li>ひびの幅・動きに応じ樹脂注入／Uカットを使い分け</li>
+              <li>鉄筋露出や爆裂はサビ止め＋専用モルタルの断面修復</li>
+              <li>弱い層（レイタンス）を落とし耐アルカリ性シーラー下塗り</li>
+            </ul>
+          </div>
+          <div class="ng-card">
+            <h3>× 避けるべき処理</h3>
+            <ul>
+              <li>白い粉（エフロ＝内部浸水サイン）の上からそのまま塗る</li>
+              <li>錆びた鉄筋を放置したまま表面だけ埋める</li>
+              <li>下地の脆弱層を残したまま塗装する</li>
+            </ul>
+          </div>
+        </div>
+        <div class="finish-card">
+          <div class="ph" role="img" aria-label="【仮】写真：RC補修・断面修復後の見た目">【仮】写真：RC補修・断面修復後の見た目</div>
+          <div>
+            <h4>仕上がりの目安（補修の筋について）</h4>
+            <p>内部の鉄筋を守る防水・強度を最優先するため、補修後の筋やわずかな段差が分かる仕上がりになる場合があります（特にコンクリート打ち放しは跡が見えやすいです）。</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="metal-note">
+        <strong>補足（金属系サイディング）：</strong>ガルバリウム鋼板などの金属外壁はボード割れよりもサビ・チョーキング対策が中心で、ケレン（目粗し・サビ落とし）＋防錆プライマーが基本になります。
+      </p>
+      <div class="more-wrap"><a class="more" href="#cta"><span>対応している工事を見る（本番サイト内 /service/ へ接続）</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></a></div>
+    </div>
+  </section>
+
+  <section id="cta" class="cta-sec" aria-labelledby="sj-cta">
+    <div class="wrap">
+      <h2 class="cta-title" id="sj-cta">決める前に、まずは<wbr>ご相談ください</h2>
+      <ul class="promise3">
+        <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg><span>見積もりは無料です</span></li>
+        <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg><span>その場で契約を求めません</span></li>
+        <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg><span>お断りいただいても費用はかかりません</span></li>
+      </ul>
+      <div class="btns">
+        <div class="btn-item">
+          <a class="btn btn--form" href="mailto:info@tokyohometec.jp?subject=%E7%84%A1%E6%96%99%E8%A6%8B%E7%A9%8D%E3%82%82%E3%82%8A%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"></use></svg>
+            <span>無料で見積もりを頼む</span>
+          </a>
+          <p class="note"><span class="nw">24時間受付・</span><span class="nw">翌営業日までに</span><span class="nw">お返事します</span></p>
+        </div>
+        <div class="btn-item">
+          <a class="btn btn--tel" href="tel:0120156559">
+            <span class="btn__top"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-tel"></use></svg><span>電話で相談する</span></span>
+            <span class="btn__num"><span class="nw">0120-156-559</span></span>
+          </a>
+          <p class="note"><span class="nw">受付 9:00〜18:00</span><span class="nw">（月曜・年末年始はお休み）</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="footer-brand">
+      <svg class="brand__mark" aria-hidden="true" focusable="false"><use href="#logo-mark"></use></svg>
+      <span>東京ホームテック合同会社</span>
+    </p>
+    <div class="footer-info">
+      <p><span class="nw">〒185-0012</span> <span class="nw">東京都国分寺市</span><span class="nw">本町4-21-1-302</span></p>
+      <p>電話 <a href="tel:0120156559"><span class="nw">0120-156-559</span></a></p>
+      <p><span class="nw">受付 9:00〜18:00</span>／定休日 <span class="nw">毎週月曜日・</span><span class="nw">年末年始</span></p>
+      <p>メール <a href="mailto:info@tokyohometec.jp">info@tokyohometec.jp</a></p>
+      <p>対応エリア 国分寺市とその周辺</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var btns = document.querySelectorAll('.shitaji-scope [data-wall]');
+  var panels = document.querySelectorAll('.shitaji-scope [data-panel]');
+  btns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var val = btn.getAttribute('data-wall');
+      btns.forEach(function (b) { b.setAttribute('aria-selected', b === btn ? 'true' : 'false'); });
+      panels.forEach(function (p) { p.classList.toggle('is-active', p.getAttribute('data-panel') === val); });
+    });
+  });
+})();
+</script>
+</body>
+</html>
