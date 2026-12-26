@@ -2,6 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>国分寺市の屋根カバー工法・外壁塗装・シーリング｜東京ホームテック合同会社</title>
@@ -15,10 +16,11 @@
 <meta property="og:title" content="国分寺市の屋根カバー工法・外壁塗装・シーリング｜東京ホームテック合同会社">
 <meta property="og:description" content="東京都国分寺市・多摩周辺（約25km圏内）の屋根カバー工法・外壁塗装・クラック補修・シーリング工事は東京ホームテック合同会社。工事前後の比較やざっくり費用を分かりやすくご案内。相談無料・0120-156-559。">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"HomeAndConstructionBusiness","@id":"https://example.invalid/#business","name":"東京ホームテック合同会社","telephone":"+81-120-156-559","address":{"@type":"PostalAddress","postalCode":"185-0012","addressRegion":"東京都","addressLocality":"国分寺市","streetAddress":"本町4-21-1-302","addressCountry":"JP"},"areaServed":[{"@type":"City","name":"国分寺市"},{"@type":"City","name":"小平市"},{"@type":"City","name":"府中市"},{"@type":"City","name":"国立市"},{"@type":"City","name":"立川市"},{"@type":"City","name":"小金井市"},{"@type":"City","name":"武蔵野市"},{"@type":"City","name":"三鷹市"},{"@type":"City","name":"調布市"},{"@type":"City","name":"日野市"},{"@type":"City","name":"東村山市"},{"@type":"City","name":"東大和市"},{"@type":"City","name":"西東京市"}],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"09:00","closes":"18:00"}],"priceRange":"$"},{"@type":"WebSite","name":"東京ホームテック合同会社","inLanguage":"ja","publisher":{"@id":"https://example.invalid/#business"}},{"@type":"OfferCatalog","name":"対応リフォーム工事","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"屋根カバー工法","provider":{"@id":"https://example.invalid/#business"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"外壁塗装・クラック補修","provider":{"@id":"https://example.invalid/#business"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"シーリング打ち替え工事","provider":{"@id":"https://example.invalid/#business"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"水廻りリフォーム（キッチン・浴室・トイレ）","provider":{"@id":"https://example.invalid/#business"}}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"HomeAndConstructionBusiness","@id":"https://example.invalid/#business","name":"東京ホームテック合同会社","telephone":"+81-120-156-559","address":{"@type":"PostalAddress","postalCode":"185-0012","addressRegion":"東京都","addressLocality":"国分寺市","streetAddress":"本町4-21-1-302","addressCountry":"JP"},"areaServed":[{"@type":"City","name":"国分寺市"},{"@type":"City","name":"小平市"},{"@type":"City","name":"府中市"},{"@type":"City","name":"国立市"},{"@type":"City","name":"立川市"},{"@type":"City","name":"小金井市"},{"@type":"City","name":"武蔵野市"},{"@type":"City","name":"三鷹市"},{"@type":"City","name":"調布市"},{"@type":"City","name":"日野市"},{"@type":"City","name":"東村山市"},{"@type":"City","name":"東大和市"},{"@type":"City","name":"西東京市"}],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"09:00","closes":"18:00"}],"priceRange":"$"},{"@type":"WebSite","name":"東京ホームテック合同会社","inLanguage":"ja","publisher":{"@id":"https://example.invalid/#business"}}]}</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
+  color-scheme:only light;
   --in-oklab: ;
   --bg:#F7F5F0;
   --white:#FFFFFF;
@@ -65,7 +67,7 @@ button{cursor:pointer}
 .n-txt{display:block;font-size:15px;font-weight:800;color:var(--navy-deep);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .n-txt b{display:none}
 .m{
-  display:inline-flex;align-items:center;gap:6px;
+  display:inline-flex;align-items:center;gap:6px;text-decoration:none;
   height:42px;padding:0 10px;border:0;background:none;
   font-size:14px;font-weight:800;color:var(--navy-deep);white-space:nowrap;
 }
@@ -81,12 +83,13 @@ nav{display:none}
 .tel{background:var(--navy)}
 .line{background:var(--line-green)}
 
-/* 下部固定バー（スマホ：隙間なくスッキリ密着） */
+/* 下部固定バー（スマホ：隙間なくスッキリ密着・電話/LINE/お問合せの3ボタン統一） */
 #shita{
-  bottom:0;display:flex;gap:6px;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));
+  bottom:0;display:flex;gap:5px;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));
   border-top:1.5px solid rgba(31,58,95,.16);
 }
-#shita .k{flex:1;height:44px}
+#shita .k{flex:1;height:44px;font-size:13px;gap:4px}
+#shita .mail{background:#FFFFFF;color:var(--navy);border:1.5px solid var(--navy)}
 
 /* メイン全体シェル（スマホ1画面の高さを自然に埋め、電話バー上の余白をゼロに） */
 .shell{
@@ -183,7 +186,7 @@ body[data-ba="before"] .state-chip{background:#9A3E1A;color:#FFFFFF;border-color
 .pin-dot{fill:var(--accent);stroke:#FFFFFF;stroke-width:2}
 
 .b-pin{
-  position:absolute;pointer-events:auto;
+  position:absolute;pointer-events:auto;text-decoration:none;
   display:inline-flex;align-items:center;gap:5px;
   padding:7px 12px;min-height:38px;
   background:rgba(255,255,255,.97);
@@ -227,7 +230,7 @@ body[data-ba="before"] .state-chip{background:#9A3E1A;color:#FFFFFF;border-color
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;
 }
 .b-card{
-  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  display:flex;align-items:center;justify-content:space-between;gap:6px;text-decoration:none;
   min-height:66px;padding:9px 10px 9px 12px;
   background:#FFFFFF;border:1.8px solid var(--navy);border-radius:12px;
   color:var(--navy-deep);text-align:left;box-shadow:var(--shadow-sm);
@@ -371,10 +374,10 @@ dialog.sheet-dlg::backdrop{background:rgba(20,40,66,.48);backdrop-filter:blur(2p
 <body data-ba="after">
 <header class="bar" id="ue">
   <p class="n"><svg class="n-ico" viewBox="104.39 94.89 44.22 29.11" aria-hidden="true"><polygon fill="#F08300" points="126.5 94.89 104.39 117 114.65 117 114.65 124 121.65 124 121.65 114 130.65 114 130.65 124 137.65 124 137.65 117 148.61 117 126.5 94.89"/></svg><span class="n-txt">東京ホームテック合同会社<b>国分寺の住まい</b></span></p>
-  <button type="button" class="m" data-p="menu" aria-label="メニューを開く">
+  <a class="m" href="../setsumei/index.html?kara=machi#menu" aria-label="メニューを開く">
     <svg viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M3 5h14M3 10h14M3 15h14"/></svg>
     <span>メニュー</span>
-  </button>
+  </a>
   <nav>
     <a href="../setsumei/index.html?kara=machi#about">会社概要</a>
     <a href="../setsumei/index.html?kara=machi#sekou">施工例</a>
@@ -421,13 +424,13 @@ dialog.sheet-dlg::backdrop{background:rgba(20,40,66,.48);backdrop-filter:blur(2p
     <button type="button" class="pan-arrow" id="pan-prev" aria-label="1軒目：屋根カバー・シールの家へ">‹ 1軒目</button>
     <button type="button" class="pan-arrow" id="pan-next" aria-label="2軒目：屋根・外壁塗装の家へ">2軒目 ›</button>
 
-    <!-- 4部位ピン＆引き出し線 -->
+    <!-- 4部位ピン＆引き出し線（本物のリンクでSEO・本番URL分割に対応） -->
     <div class="pin-layer" id="pin-layer">
       <svg class="pin-svg" id="pin-svg" aria-hidden="true"></svg>
-      <button type="button" class="b b-pin" id="yane"><span>屋根カバー工法とは？</span><span class="arr" aria-hidden="true">▶</span></button>
-      <button type="button" class="b b-pin" id="seal"><span>シーリングって何？</span><span class="arr" aria-hidden="true">▶</span></button>
-      <button type="button" class="b b-pin is-off" id="toso"><span>外壁の塗装・クラックの補修</span><span class="arr" aria-hidden="true">▶</span></button>
-      <button type="button" class="b b-pin is-off" id="hosho"><span>保証・その他サービス</span><span class="arr" aria-hidden="true">▶</span></button>
+      <a class="b b-pin" id="yane" href="../yane/index.html"><span>屋根カバー工法とは？</span><span class="arr" aria-hidden="true">▶</span></a>
+      <a class="b b-pin" id="seal" href="../seal/index.html"><span>シーリングって何？</span><span class="arr" aria-hidden="true">▶</span></a>
+      <a class="b b-pin is-off" id="toso" href="../tosou/index.html"><span>外壁の塗装・クラックの補修</span><span class="arr" aria-hidden="true">▶</span></a>
+      <a class="b b-pin is-off" id="hosho" href="../setsumei/index.html?kara=machi#hosho"><span>保証・その他サービス</span><span class="arr" aria-hidden="true">▶</span></a>
     </div>
   </section>
 
@@ -452,14 +455,14 @@ dialog.sheet-dlg::backdrop{background:rgba(20,40,66,.48);backdrop-filter:blur(2p
 
   <!-- 足元2カード：価格の差の正体・見積の見方 ／ 費用は？ -->
   <div class="cards2">
-    <button type="button" class="b b-card" id="mise">
+    <a class="b b-card" id="mise" href="../mise/index.html">
       <span><span class="q">価格の差の正体・<br>見積の見方</span><span class="g">外観を見る</span></span>
       <span class="c-arr" aria-hidden="true">→</span>
-    </button>
-    <button type="button" class="b b-card" id="hiyo">
+    </a>
+    <a class="b b-card" id="hiyo" href="../mise/naka.html#ryokin">
       <span><span class="q">費用は？</span><span class="g">ざっくり価格</span></span>
       <span class="c-arr" aria-hidden="true">→</span>
-    </button>
+    </a>
   </div>
 
   <p class="d-note">気になる部位のボタンから工程アニメへ進めます（イラスト・金額は例）</p>
@@ -526,12 +529,12 @@ dialog.sheet-dlg::backdrop{background:rgba(20,40,66,.48);backdrop-filter:blur(2p
 <div class="bar" id="shita">
   <a draggable="false" class="k tel" href="tel:0120156559"><svg viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" d="M5.4 1.6 7.3 5.4 5.6 7.1C6.4 9 9 11.6 10.9 12.4L12.6 10.7 16.4 12.6C16.6 14.8 15 16.5 13 16.4 7 16 2 11 1.6 5 1.5 3 3.2 1.4 5.4 1.6Z"/></svg>電話する</a>
   <a class="k line" href="../setsumei/index.html?kara=machi#line">LINEで相談</a>
+  <a class="k mail" href="../setsumei/index.html?kara=machi#mail">お問い合わせ</a>
 </div>
 
 <script>
 (function(){
-/* 案A：斜め45°立体「1本の通り」2軒ステージ（カード枠なし・非対称2軒・ビフォーアフター滑らか切替）
-   屋根カバー工法アニメーションページ（yane/index.html）と完全同一の45°投影角度でシームレスに連結 */
+/* 案A：斜め45°立体「1本の通り」2軒ステージ（カード枠なし・非対称2軒・ビフォーアフター滑らか切替） */
 const TATE = 1.2247;
 const INK = '#1E2E3F';
 
@@ -623,7 +626,7 @@ function drawBox(P, O, x0, x1, y0, y1, z0, z1, fL, fR, fT) {
   P.poly([p(x0, y1, z1), p(x1, y1, z1), p(x1, y1, z0), p(x0, y1, z0)], fT);
 }
 
-/* ===== 1軒目：屋根カバー・シールの家（切妻2階建・yane/index.htmlと同一系統！） ===== */
+/* ===== 1軒目：屋根カバー・シールの家（切妻2階建） ===== */
 function drawHouse1(P, ba) {
   const O = [0, 0, 0];
   const W = 6.2, D = 5.5, H = 5.1, T = 6.95, OX = 0.42, OZ = 0.5, TH = 0.2;
@@ -921,16 +924,6 @@ function drawStreetScene(canvas, state) {
 }
 
 
-  const IKISAKI = {
-    yane: '../yane/index.html',
-    toso: '../tosou/index.html',
-    seal: '../seal/index.html',
-    mise: '../mise/index.html',
-    hiyo: '../mise/naka.html#ryokin',
-    hosho: '../setsumei/index.html?kara=machi#hosho',
-    menu: '../setsumei/index.html?kara=machi#menu'
-  };
-
   const cv = document.getElementById('street-cv');
   const stage = document.getElementById('street-stage');
   const pinSvg = document.getElementById('pin-svg');
@@ -1071,16 +1064,6 @@ function drawStreetScene(canvas, state) {
     d.addEventListener('click', e => { if (e.target === d) d.close(); });
     d.querySelectorAll('[data-close-dlg]').forEach(x => x.addEventListener('click', () => d.close()));
   });
-
-  // 6案内＆メニュー遷移
-  addEventListener('click', e => {
-    const b = e.target.closest && e.target.closest('.b,.m,a[href^=".."]');
-    if (!b) return;
-    const saki = IKISAKI[b.id || b.dataset.p] || b.getAttribute('href');
-    if (!saki) return;
-    e.preventDefault();
-    location.href = saki;
-  }, true);
 
   addEventListener('resize', render);
   render();
