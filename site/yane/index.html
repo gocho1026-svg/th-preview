@@ -44,14 +44,14 @@ body{
   color:var(--ink);
   font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",Meiryo,sans-serif;
   -webkit-text-size-adjust:100%;
-  padding:56px 0 68px;
+  padding:56px 0 calc(58px + env(safe-area-inset-bottom,0px));
   overflow-x:clip;
 }
 button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 button{cursor:pointer}
 button:focus-visible,a:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
 
-/* 上部・下部バー（新トップと完全統一） */
+/* 上部・下部バー（新トップと完全統一・隙間なし） */
 .bar{position:fixed;left:0;right:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(8px)}
 #ue{
   top:0;height:56px;
@@ -80,7 +80,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--navy);outline-offse
 nav{display:none}
 .k{
   display:flex;align-items:center;justify-content:center;gap:6px;
-  height:46px;border-radius:10px;font-size:15px;font-weight:800;
+  height:44px;border-radius:10px;font-size:15px;font-weight:800;
   color:#FFFFFF;text-decoration:none;white-space:nowrap;
 }
 .k svg{width:18px;height:18px;flex:none}
@@ -88,23 +88,24 @@ nav{display:none}
 .tel{background:var(--navy)}
 .line{background:var(--line-green)}
 #shita{
-  bottom:0;display:flex;gap:8px;
-  padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));
+  bottom:0;display:flex;gap:6px;
+  padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));
   border-top:1.5px solid rgba(31,58,95,.16);
 }
 #shita .k{flex:1}
 
-/* ===== 刷新レイアウト本体（モバイル：縦のストーリー構成 ／ PC：左右2ペイン構成） ===== */
+/* ===== 刷新レイアウト本体（番号付き工程を撤去し、1画面ピッタリ＆大きく見やすく） ===== */
 .page-grid{
   width:100%;max-width:520px;margin:0 auto;
-  padding:10px 12px 14px;
-  display:flex;flex-direction:column;gap:10px;
+  min-height:calc(100dvh - 56px - 58px - env(safe-area-inset-bottom,0px));
+  padding:8px 12px 10px;
+  display:flex;flex-direction:column;gap:9px;
 }
 
-/* 左ペイン（モバイルは最上部）：大画面屋根断面3Dアニメステージ */
-.stage-col{display:flex;flex-direction:column;gap:8px}
+.stage-col{flex:1 1 auto;display:flex;flex-direction:column}
 .stage-card{
-  position:relative;border-radius:16px;overflow:hidden;
+  position:relative;flex:1 1 auto;display:flex;flex-direction:column;
+  border-radius:16px;overflow:hidden;
   background:#EBF3FA;border:1.5px solid rgba(31,58,95,.18);
   box-shadow:var(--shadow-md);
 }
@@ -125,23 +126,23 @@ nav{display:none}
 #step-badge[data-state="done"]{background:var(--green)}
 
 #roof-cv{
-  display:block;width:100%;height:min(300px,38dvh);min-height:230px;
+  display:block;width:100%;flex:1 1 auto;min-height:245px;
 }
 
-/* ステージ下部のモダン動画プレイヤー風コントロール */
+/* ステージ下部のモダン動画プレイヤー風コントロール（進捗バーはタップで移動可） */
 .player-bar{
   background:rgba(255,255,255,.96);
   border-top:1px solid rgba(31,58,95,.14);
-  padding:8px 10px 10px;
-  display:flex;flex-direction:column;gap:7px;
+  padding:9px 10px 10px;
+  display:flex;flex-direction:column;gap:8px;
 }
 .prog-track{
-  position:relative;height:6px;border-radius:999px;background:#E2E8F0;overflow:hidden;
+  position:relative;height:8px;border-radius:999px;background:#E2E8F0;overflow:hidden;cursor:pointer;
 }
 #sen{
   display:block;height:100%;width:100%;
   background:linear-gradient(to right var(--in-oklab),var(--navy) 0%,var(--accent) 100%);
-  transform:scaleX(0);transform-origin:0 0;
+  transform:scaleX(0);transform-origin:0 0;pointer-events:none;
 }
 .ctrl-row{display:flex;align-items:center;gap:6px}
 .c-btn{
@@ -153,11 +154,10 @@ nav{display:none}
 .c-btn:hover{background:var(--navy-soft)}
 .c-btn--primary{background:var(--navy);color:#FFFFFF}
 .c-btn--primary:hover{background:var(--navy-deep)}
-.c-btn--step{width:38px;padding:0;font-size:15px}
 .c-spacer{flex:1}
 
-/* 右ペイン（モバイルは中段）：現在の工程解説カード ＋ 工程名つきステップ選択 */
-.info-col{display:flex;flex-direction:column;gap:9px}
+/* 工程解説・関連知識カード（番号リストなしで超スッキリ） */
+.info-col{display:flex;flex-direction:column;gap:8px;flex:none}
 .explain-card{
   background:#FFFFFF;border:1.5px solid rgba(31,58,95,.2);border-left:5px solid var(--navy);
   border-radius:13px;padding:11px 13px;box-shadow:var(--shadow-sm);
@@ -165,34 +165,8 @@ nav{display:none}
 .explain-card[data-state="before"]{border-left-color:#9A3E1A}
 .explain-card[data-state="done"]{border-left-color:var(--green)}
 .k8 h1{font-size:16px;font-weight:800;color:var(--navy-deep);line-height:1.3;margin-bottom:4px}
-.k8 p{font-size:13.5px;line-height:1.6;color:var(--ink-sub)}
+.k8 p{font-size:13.5px;line-height:1.58;color:var(--ink-sub)}
 
-/* 工程名つきステップ一覧（スマホ＝4列×2段の整理グリッド ／ PC＝縦タイムライン！） */
-#ban{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;
-}
-.st-btn{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-  padding:6px 4px;border-radius:10px;
-  border:1.5px solid var(--border);background:#FFFFFF;color:var(--navy-deep);
-  text-align:center;transition:background .15s ease,border-color .15s ease;
-}
-.st-num{
-  width:20px;height:20px;border-radius:999px;font-size:11px;font-weight:800;
-  display:inline-flex;align-items:center;justify-content:center;
-  background:var(--navy-soft);color:var(--navy);
-}
-.st-name{font-size:11px;font-weight:800;line-height:1.2;white-space:nowrap}
-.st-btn.sumi{background:#F4F7FB;border-color:rgba(31,58,95,.32)}
-.st-btn.sumi .st-num{background:rgba(31,58,95,.18);color:var(--navy-deep)}
-.st-btn[aria-pressed="true"]{
-  background:var(--navy);border-color:var(--navy);color:#FFFFFF;
-  box-shadow:0 3px 10px rgba(31,58,95,.25);
-}
-.st-btn[aria-pressed="true"] .st-num{background:#FFFFFF;color:var(--navy)}
-.st-btn:not([aria-pressed="true"]):hover{background:var(--navy-soft)}
-
-/* 関連知識＆くわしく見る導線（古い浮遊オレンジ吹き出しを廃止し、読みやすいカードに刷新！） */
 .guide-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .g-card{
   display:flex;flex-direction:column;justify-content:space-between;gap:3px;
@@ -205,7 +179,7 @@ nav{display:none}
 .g-card .g{font-size:11.5px;font-weight:800;color:var(--accent-deep)}
 
 #kuwashiku{
-  width:100%;height:44px;border:0;border-radius:11px;
+  width:100%;height:42px;border:0;border-radius:11px;
   background:var(--accent-deep);color:#FFFFFF;
   font-size:14px;font-weight:800;box-shadow:var(--shadow-sm);
 }
@@ -213,21 +187,19 @@ nav{display:none}
 
 /* 小型スマホ（360×640）最適化 */
 @media(max-height:700px) and (max-width:600px){
-  .page-grid{padding:6px 10px 10px;gap:7px}
-  #roof-cv{height:210px;min-height:195px}
-  .player-bar{padding:6px 8px 8px;gap:5px}
-  .c-btn{height:32px;font-size:11.5px;padding:0 9px}
+  .page-grid{padding:6px 10px 8px;gap:7px}
+  #roof-cv{min-height:205px}
+  .player-bar{padding:6px 8px 8px;gap:6px}
+  .c-btn{height:33px;font-size:11.5px;padding:0 9px}
   .explain-card{padding:8px 11px}
   .k8 h1{font-size:14.5px;margin-bottom:2px}
-  .k8 p{font-size:12px;line-height:1.45}
-  .st-btn{padding:4px 2px}
-  .st-name{font-size:10px}
+  .k8 p{font-size:12.5px;line-height:1.45}
   .g-card{padding:7px 9px}
   .g-card .q{font-size:11.5px}
   #kuwashiku{height:38px;font-size:13px}
 }
 
-/* ===== PC（1000px以上）：左＝大画面屋根構造アニメ ／ 右＝7工程縦タイムライン＋導線カード ===== */
+/* ===== PC（1000px以上）：左＝大画面屋根構造アニメ ／ 右＝大きく読みやすい解説＆導線 ===== */
 @media(min-width:1000px){
   body{padding:64px 0 0;overflow:hidden}
   #ue{height:64px;padding:0 24px}
@@ -245,38 +217,29 @@ nav{display:none}
   nav .mail{background:#FFFFFF;color:var(--navy);border:1.5px solid var(--navy);padding:0 12px}
 
   .page-grid{
-    max-width:1240px;height:calc(100dvh - 64px);
+    max-width:1240px;height:calc(100dvh - 64px);min-height:0;
     padding:16px 24px;
-    display:grid;grid-template-columns:minmax(0,1.55fr) 370px;gap:18px;
+    display:grid;grid-template-columns:minmax(0,1.65fr) 360px;gap:18px;
     align-items:stretch;
   }
   .stage-col{min-height:0}
-  .stage-card{flex:1;display:flex;flex-direction:column;min-height:0}
-  #roof-cv{flex:1;height:auto;min-height:0}
+  .stage-card{min-height:0}
+  #roof-cv{min-height:0}
   .player-bar{padding:11px 16px 12px}
   .c-btn{height:38px;font-size:13px;padding:0 14px}
 
-  .info-col{min-height:0;justify-content:space-between;gap:10px}
-  .explain-card{padding:13px 15px}
-  .k8 h1{font-size:17.5px}
-  .k8 p{font-size:13.5px;line-height:1.55}
-
-  /* PCでは縦のタイムラインステップ一覧へ変身！ */
-  #ban{
-    grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;
-  }
-  .st-btn{
-    flex-direction:row;justify-content:flex-start;gap:8px;
-    padding:8px 10px;text-align:left;
-  }
-  .st-name{font-size:12.5px}
-  .g-card{padding:10px 12px}
-  .g-card .q{font-size:13px}
-  .g-card .g{font-size:12px}
-  #kuwashiku{height:44px;font-size:14px}
+  .info-col{min-height:0;justify-content:center;gap:14px}
+  .explain-card{padding:18px 18px}
+  .k8 h1{font-size:20px;margin-bottom:8px}
+  .k8 p{font-size:15px;line-height:1.7}
+  .guide-cards{grid-template-columns:1fr;gap:10px}
+  .g-card{padding:12px 14px}
+  .g-card .q{font-size:14px}
+  .g-card .g{font-size:12.5px}
+  #kuwashiku{height:48px;font-size:15px}
 }
 @media(forced-colors:active){
-  .st-btn,.g-card,.c-btn,.modoru,#kuwashiku,.k{border:2px solid ButtonText;box-shadow:none}
+  .g-card,.c-btn,.modoru,#kuwashiku,.k{border:2px solid ButtonText;box-shadow:none}
 }
 </style>
 </head>
@@ -292,28 +255,26 @@ nav{display:none}
 </header>
 
 <main class="page-grid">
-  <!-- 左（スマホ上）：屋根断面＆レイヤー重なり3Dアニメーション -->
   <div class="stage-col">
     <section class="stage-card" aria-label="屋根カバー工法 立体断面アニメーション">
       <div class="stage-top">
         <span class="st-tag">屋根の断面と重なり構造</span>
         <span id="step-badge" data-state="before">施工前｜今の屋根</span>
       </div>
-      <canvas id="roof-cv" role="img" aria-label="既存スレート屋根をはがさずに防水シートと金属屋根を重ね葺きする屋根カバー工法の7工程アニメーション"></canvas>
+      <canvas id="roof-cv" role="img" aria-label="既存スレート屋根をはがさずに防水シートと金属屋根を重ね葺きする屋根カバー工法のアニメーション"></canvas>
       <div class="player-bar">
-        <div class="prog-track" aria-hidden="true"><i id="sen"></i></div>
+        <div class="prog-track" id="prog-track" role="slider" aria-label="工程の進み具合" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="sen"></i></div>
         <div class="ctrl-row">
           <button type="button" class="c-btn c-btn--primary" id="tomeru">❚❚ 一時停止</button>
           <button type="button" class="c-btn" id="mata">↺ 最初から</button>
           <span class="c-spacer"></span>
-          <button type="button" class="c-btn c-btn--step" id="prev-step" aria-label="前の工程へ">‹</button>
-          <button type="button" class="c-btn c-btn--step" id="next-step" aria-label="次の工程へ">›</button>
+          <button type="button" class="c-btn" id="prev-step" aria-label="前の工程へ">‹ 前へ</button>
+          <button type="button" class="c-btn" id="next-step" aria-label="次の工程へ">次へ ›</button>
         </div>
       </div>
     </section>
   </div>
 
-  <!-- 右（スマホ下）：工程解説・工程名ステップ一覧・関連知識カード -->
   <div class="info-col">
     <section class="explain-card" id="explain-card" data-state="before" aria-live="polite">
       <div class="k8"><h1>今の屋根</h1><p>色あせやコケ、細かいひびが出てきたスレート屋根です。この屋根をはがさずに工事します。</p></div>
@@ -325,17 +286,6 @@ nav{display:none}
 <div class="k8" hidden><h1>6. 本体葺き上げ</h1><p>金属屋根材の本体を、軒先から棟に向かって1段ずつ葺き上げていきます。</p></div>
 <div class="k8" hidden><h1>7. 棟取付け</h1><p>貫板の上に新しい棟板金をかぶせて固定し、完成です。</p></div>
     </section>
-
-    <div id="ban" role="group" aria-label="工程の選択">
-      <button type="button" class="st-btn" data-i="0" aria-pressed="true"><span class="st-num">前</span><span class="st-name">今の屋根</span></button>
-<button type="button" class="st-btn" data-i="1" aria-pressed="false"><span class="st-num">1</span><span class="st-name">役物撤去</span></button>
-<button type="button" class="st-btn" data-i="2" aria-pressed="false"><span class="st-num">2</span><span class="st-name">防水シート</span></button>
-<button type="button" class="st-btn" data-i="3" aria-pressed="false"><span class="st-num">3</span><span class="st-name">貫板</span></button>
-<button type="button" class="st-btn" data-i="4" aria-pressed="false"><span class="st-num">4</span><span class="st-name">スターター</span></button>
-<button type="button" class="st-btn" data-i="5" aria-pressed="false"><span class="st-num">5</span><span class="st-name">ケラバ</span></button>
-<button type="button" class="st-btn" data-i="6" aria-pressed="false"><span class="st-num">6</span><span class="st-name">本体葺上げ</span></button>
-<button type="button" class="st-btn" data-i="7" aria-pressed="false"><span class="st-num">7</span><span class="st-name">棟取付け</span></button>
-    </div>
 
     <div class="guide-cards">
       <button type="button" class="g-card" id="h1" data-p="roofbasic">
@@ -461,13 +411,14 @@ function createRoofCanvas(canvas) {
     ctx.font = '800 11.5px "Hiragino Sans","Yu Gothic UI",sans-serif';
     const tw = ctx.measureText(label).width;
     const pw = tw + 16, ph = 24;
-    const rx = dx >= 0 ? lx : lx - pw;
-    const ry = ly - ph / 2;
+    const rawRx = dx >= 0 ? lx : lx - pw;
+    const rx = Math.max(8, Math.min((canvas.clientWidth || 390) - pw - 8, rawRx));
+    const ry = Math.max(40, Math.min((canvas.clientHeight || 300) - ph - 8, ly - ph / 2));
     ctx.fillStyle = bg;
     ctx.beginPath(); ctx.roundRect(rx, ry, pw, ph, 12); ctx.fill();
     ctx.fillStyle = fg;
     ctx.textBaseline = 'middle';
-    ctx.fillText(label, rx + 8, ly + 0.5);
+    ctx.fillText(label, rx + 8, ry + ph / 2 + 0.5);
     ctx.restore();
   }
 
@@ -742,6 +693,7 @@ function createRoofCanvas(canvas) {
   const badge = $('#step-badge');
   const expCard = $('#explain-card');
   const sen = $('#sen');
+  const track = $('#prog-track');
   const tomeruBtn = $('#tomeru');
   const heru = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -754,17 +706,14 @@ function createRoofCanvas(canvas) {
     if (n !== ban) {
       ban = n;
       document.querySelectorAll('.k8').forEach((el, i) => { el.hidden = i !== n; });
-      document.querySelectorAll('#ban button').forEach(b => {
-        const idx = +b.dataset.i;
-        b.setAttribute('aria-pressed', idx === n ? 'true' : 'false');
-        b.classList.toggle('sumi', idx < n);
-      });
       const st = n === 0 ? 'before' : n === 7 ? 'done' : 'mid';
       badge.dataset.state = st;
       expCard.dataset.state = st;
       badge.textContent = n === 0 ? '施工前｜今の屋根' : n === 7 ? '完了｜工程 7 / 7' : `工程 ${n} / 7`;
     }
-    sen.style.transform = `scaleX(${heru.matches && !ugoku && n === 7 ? 1 : (tokei / OWARI).toFixed(4)})`;
+    const ratio = heru.matches && !ugoku && n === 7 ? 1 : (tokei / OWARI);
+    sen.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    track.setAttribute('aria-valuenow', String(Math.round(ratio * 100)));
     if (force || drawT !== lastT) {
       lastT = drawT;
       eng.render(drawT);
@@ -815,9 +764,10 @@ function createRoofCanvas(canvas) {
     const n = Math.min(7, kotei(tokei) + 1);
     (heru.matches ? tomete : susumu)(KOTEI[n][0]);
   });
-  $('#ban').addEventListener('click', e => {
-    const b = e.target.closest('button');
-    if (b) (heru.matches ? tomete : susumu)(KOTEI[+b.dataset.i][0]);
+  track.addEventListener('click', e => {
+    const rc = track.getBoundingClientRect();
+    const p = Math.max(0, Math.min(1, (e.clientX - rc.left) / rc.width));
+    (heru.matches ? tomete : susumu)(p * OWARI);
   });
   $('.modoru').addEventListener('click', () => { location.href = '../machi-ugokanai/index.html'; });
   heru.addEventListener('change', () => { if (heru.matches) tomaru(); utsusu(true); });

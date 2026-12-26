@@ -44,7 +44,7 @@ body{
   color:var(--ink);
   font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",Meiryo,sans-serif;
   -webkit-text-size-adjust:100%;
-  padding:56px 0 68px;
+  padding:56px 0 calc(58px + env(safe-area-inset-bottom,0px));
   overflow-x:clip;
 }
 a,button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
@@ -77,15 +77,17 @@ nav{display:none}
 .tel{background:var(--navy)}
 .line{background:var(--line-green)}
 #shita{
-  bottom:0;display:flex;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));
+  bottom:0;display:flex;gap:6px;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));
   border-top:1.5px solid rgba(31,58,95,.16);
 }
-#shita .k{flex:1}
+#shita .k{flex:1;height:44px}
 
 /* メイン */
 .shell{
-  width:100%;max-width:480px;margin:0 auto;padding:8px 12px 14px;
-  display:flex;flex-direction:column;gap:9px;
+  width:100%;max-width:480px;margin:0 auto;
+  min-height:calc(100dvh - 56px - 58px - env(safe-area-inset-bottom,0px));
+  padding:8px 12px 10px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:9px;
 }
 
 /* 上部1段バー（外観／内装・水廻り ＋ 工事前／完成後） */
@@ -212,7 +214,7 @@ dialog.sheet-dlg::backdrop{background:rgba(20,40,66,.48);backdrop-filter:blur(2p
   nav .mail{background:#FFFFFF;color:var(--navy);border:1.5px solid var(--navy);padding:0 12px}
 
   .shell{
-    max-width:1200px;height:calc(100dvh - 64px);padding:14px 24px 14px;
+    max-width:1200px;height:calc(100dvh - 64px);min-height:0;justify-content:normal;padding:14px 24px 14px;
     display:grid;grid-template-rows:auto minmax(0,1fr);gap:14px;
   }
   .seg-btn,.ba-btn{font-size:13px;padding:7px 14px}

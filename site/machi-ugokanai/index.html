@@ -44,7 +44,7 @@ body{
   color:var(--ink);
   font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",Meiryo,sans-serif;
   -webkit-text-size-adjust:100%;
-  padding:56px 0 66px;
+  padding:56px 0 calc(58px + env(safe-area-inset-bottom,0px));
   overflow-x:clip;
 }
 a,button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
@@ -81,17 +81,18 @@ nav{display:none}
 .tel{background:var(--navy)}
 .line{background:var(--line-green)}
 
-/* 下部固定バー（スマホ） */
+/* 下部固定バー（スマホ：隙間なくスッキリ密着） */
 #shita{
-  bottom:0;display:flex;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));
+  bottom:0;display:flex;gap:6px;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));
   border-top:1.5px solid rgba(31,58,95,.16);
 }
-#shita .k{flex:1}
+#shita .k{flex:1;height:44px}
 
-/* メイン全体シェル */
+/* メイン全体シェル（スマホ1画面の高さを自然に埋め、電話バー上の余白をゼロに） */
 .shell{
   width:100%;max-width:520px;margin:0 auto;
-  padding:8px 0 12px;
+  min-height:calc(100dvh - 56px - 58px - env(safe-area-inset-bottom,0px));
+  padding:8px 0 8px;
   display:flex;flex-direction:column;gap:8px;
 }
 
@@ -122,8 +123,9 @@ nav{display:none}
 .street-stage{
   position:relative;
   width:100%;
-  height:min(410px,49dvh);
-  min-height:295px;
+  flex:1 1 auto;
+  min-height:280px;
+  max-height:540px;
   overflow:hidden;
   touch-action:pan-y;
   border-top:1px solid rgba(31,58,95,.1);
@@ -329,7 +331,7 @@ dialog.sheet-dlg::backdrop{background:rgba(20,40,66,.48);backdrop-filter:blur(2p
   nav .mail{background:#FFFFFF;color:var(--navy);border:1.5px solid var(--navy);padding:0 12px}
 
   .shell{
-    max-width:none;height:calc(100dvh - 64px);
+    max-width:none;height:calc(100dvh - 64px);min-height:0;
     padding:10px 0 10px;
     display:grid;grid-template-rows:auto minmax(0,1fr) auto auto auto;gap:9px;
   }
@@ -337,7 +339,7 @@ dialog.sheet-dlg::backdrop{background:rgba(20,40,66,.48);backdrop-filter:blur(2p
   .seg-btn,.ba-btn{font-size:13px;padding:7px 14px}
   .pc-hint{display:block;font-size:12.5px;font-weight:700;color:var(--ink-sub)}
 
-  .street-stage{height:100%;min-height:0}
+  .street-stage{height:100%;min-height:0;max-height:none;flex:none}
   .sky-bar{max-width:1240px;margin:0 auto;left:24px;right:24px;top:12px}
   .h-pill{font-size:12px;padding:5px 12px;cursor:default}
   .h-pill[data-house-btn="1"]{background:var(--navy)!important;color:#FFFFFF!important}
