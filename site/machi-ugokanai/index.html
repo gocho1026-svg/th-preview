@@ -152,7 +152,7 @@ nav{display:none}
 }
 .h-pill{
   border:0;background:transparent;color:var(--ink-sub);
-  font-size:11px;font-weight:800;padding:5px 9px;border-radius:999px;white-space:nowrap;
+  font-size:10.5px;font-weight:800;padding:5px 8px;border-radius:999px;white-space:nowrap;
 }
 .h-pill[data-house-btn="1"][aria-pressed="true"]{background:var(--navy);color:#FFFFFF}
 .h-pill[data-house-btn="2"][aria-pressed="true"]{background:var(--green);color:#FFFFFF}
@@ -416,20 +416,21 @@ dialog.sheet-dlg::backdrop{background:rgba(20,40,66,.48);backdrop-filter:blur(2p
     <!-- 空の上のコンパクトな家切替＆状態バッジ -->
     <div class="sky-bar">
       <div class="house-pills" role="group" aria-label="表示する家の切り替え">
-        <button type="button" class="h-pill" data-house-btn="1" aria-pressed="true">① 屋根カバー・シール</button>
+        <button type="button" class="h-pill" data-house-btn="1" aria-pressed="true">① 屋根カバー・塗装・シール</button>
         <button type="button" class="h-pill" data-house-btn="2" aria-pressed="false">② 屋根・外壁塗装</button>
       </div>
       <span class="state-chip" id="state-chip">完成後</span>
     </div>
 
     <!-- スマホ用：奥の家を手前レイヤーへ切り替えるチップ（家の直接タップでも切替可） -->
-    <button type="button" class="swap-chip" id="swap-to-1" aria-label="1軒目：屋根カバー・シールの家を手前へ">↻ ①を手前へ</button>
+    <button type="button" class="swap-chip" id="swap-to-1" aria-label="1軒目：屋根カバー・塗装・シールの家を手前へ">↻ ①を手前へ</button>
     <button type="button" class="swap-chip" id="swap-to-2" aria-label="2軒目：屋根・外壁塗装の家を手前へ">↻ ②を手前へ</button>
 
-    <!-- 4部位ピン＆引き出し線（本物のリンクでSEO・本番URL分割に対応） -->
+    <!-- 5部位ピン＆引き出し線（本物のリンクでSEO・本番URL分割に対応） -->
     <div class="pin-layer" id="pin-layer">
       <svg class="pin-svg" id="pin-svg" aria-hidden="true"></svg>
       <a class="b b-pin" id="yane" href="../yane/index.html"><span>屋根カバー工法とは？</span><span class="arr" aria-hidden="true">▶</span></a>
+      <a class="b b-pin" id="toso1" href="../tosou/index.html"><span>外壁の塗装とは？</span><span class="arr" aria-hidden="true">▶</span></a>
       <a class="b b-pin" id="seal" href="../seal/index.html"><span>シーリングって何？</span><span class="arr" aria-hidden="true">▶</span></a>
       <a class="b b-pin is-off" id="toso" href="../tosou/index.html"><span>外壁の塗装・クラックの補修</span><span class="arr" aria-hidden="true">▶</span></a>
       <a class="b b-pin is-off" id="hosho" href="../setsumei/index.html?kara=machi#hosho"><span>保証・その他サービス</span><span class="arr" aria-hidden="true">▶</span></a>
@@ -440,7 +441,7 @@ dialog.sheet-dlg::backdrop{background:rgba(20,40,66,.48);backdrop-filter:blur(2p
   <div class="price-strip-wrap">
     <div class="price-strip price-strip--1" data-price-house="1" data-hidden-sp="false">
       <div class="ps-info">
-        <span class="ps-k">① 屋根カバー＋シール 参考事例【例・仮】</span>
+        <span class="ps-k">① 屋根カバー＋外壁塗装＋シール 参考事例【例・仮】</span>
         <span class="ps-v">約 〇〇〜〇〇万円<small>（30坪目安・仮）</small></span>
       </div>
       <button type="button" class="paper-open" data-open-paper="paper-1">内訳の紙 ▶</button>
@@ -470,12 +471,12 @@ dialog.sheet-dlg::backdrop{background:rgba(20,40,66,.48);backdrop-filter:blur(2p
   <p class="d-note">気になる部位のボタンから工程アニメへ進めます（イラスト・金額は例）</p>
 </main>
 
-<!-- 1枚の紙①：屋根カバー＋シール 参考事例シート（初期HTMLに直書き＝SEO安全） -->
+<!-- 1枚の紙①：屋根カバー＋外壁塗装＋シール 参考事例シート（初期HTMLに直書き＝SEO安全） -->
 <dialog id="paper-1" class="sheet-dlg sheet-dlg--1" aria-labelledby="p1-h">
   <div class="sh-head">
     <div>
       <span class="sh-k">ビフォーアフター参考事例シート【例・仮】</span>
-      <h2 class="sh-h" id="p1-h">① 屋根カバー工法＋シーリング工事の例</h2>
+      <h2 class="sh-h" id="p1-h">① 屋根カバー工法＋外壁塗装＋シーリングの例</h2>
     </div>
     <button type="button" class="sh-x" data-close-dlg>閉じる ✕</button>
   </div>
@@ -484,6 +485,7 @@ dialog.sheet-dlg::backdrop{background:rgba(20,40,66,.48);backdrop-filter:blur(2p
     <div class="sh-rows">
       <div class="sh-row"><span>建物モデル（目安）</span><strong>木造2階建・延床30坪（仮）</strong></div>
       <div class="sh-row"><span>屋根カバー工法（金属屋根）</span><strong>約 〇〇万円（仮）</strong></div>
+      <div class="sh-row"><span>外壁塗装（3回塗り）</span><strong>約 〇〇万円（仮）</strong></div>
       <div class="sh-row"><span>外壁シーリング打ち替え</span><strong>約 〇〇万円（仮）</strong></div>
       <div class="sh-row"><span>足場・高圧洗浄・諸経費</span><strong>約 〇〇万円（仮）</strong></div>
       <div class="sh-row"><span>工期の目安</span><strong>約 〇〜〇日間（仮）</strong></div>
@@ -642,14 +644,21 @@ function drawHouse1(P, ba, compactYard = false) {
   P.poly([pt(0.2, 0.01, -0.5), pt(Math.min(1.4, yPadR), 0.01, -0.5), pt(Math.min(1.4, yPadR), 0.01, yPadF), pt(0.2, 0.01, yPadF)], '#EFECE3', '#C9C4B6', 0.6);
   P.poly([pt(-W - 0.1, 0.02, 0.6), pt(0.85, 0.02, 0.6), pt(0.85, 0.02, -D - 0.2), pt(-W - 0.1, 0.02, -D - 0.2)], 'rgba(30,46,63,.12)', null);
 
-  const wallL = lerpHex('#FBF8F1', '#E3DDD0', ba);
-  const wallR = lerpHex('#ECE5D6', '#D2CABC', ba);
+  const wallL = lerpHex('#FCF9F2', '#DCD3C0', ba);
+  const wallR = lerpHex('#EFE8D8', '#C9BFA9', ba);
 
   P.poly([L(0, 0), L(W, 0), L(W, 0.42), L(0, 0.42)], '#C8CED4');
   P.poly([Rw(0, 0), Rw(D, 0), Rw(D, 0.42), Rw(0, 0.42)], '#B5BDC4');
 
   P.poly([L(0, 0.42), L(W, 0.42), L(W, H), L(0, H)], wallL);
   P.poly([Rw(0, 0.42), Rw(D, 0.42), Rw(D, H), Rw(D / 2, T), Rw(0, H)], wallR);
+
+  // 工事前：左の家も外壁の色あせ汚れ・チョーキングを表現（塗装ビフォーアフター対応）
+  if (ba > 0.04) {
+    P.poly([L(0.1, 0.45), L(W - 0.1, 0.45), L(W - 0.1, 1.05), L(0.1, 1.05)], '#7A6C56', null, 1, 0.18 * ba);
+    P.poly([Rw(0.1, 0.45), Rw(D - 0.1, 0.45), Rw(D - 0.1, 1.05), Rw(0.1, 1.05)], '#6E614D', null, 1, 0.16 * ba);
+    P.line([Rw(2.1, 4.7), Rw(2.25, 4.15), Rw(2.05, 3.62)], '#4D4135', 1.2, ba * 0.85);
+  }
 
   const sealCol = lerpHex('#DCD5C6', '#463C33', ba);
   const sealW = 0.75 + 1.55 * ba;
@@ -725,8 +734,10 @@ function drawHouse1(P, ba, compactYard = false) {
   const pBot = P.proj(pt(0, 0, yPadF));
 
   return {
-    yane: P.proj(RoofF(0.46, 0.56, 0.05)),
-    seal: P.proj(L(1.45, 2.65)),
+    yane: P.proj(RoofF(0.42, 0.56, 0.05)),
+    toso1L: P.proj(L(4.65, 3.85)),
+    toso1R: P.proj(Rw(2.05, 4.15)),
+    seal: P.proj(L(1.45, 2.35)),
     bounds: { x0: Math.min(pL[0], pR[0]), x1: Math.max(pL[0], pR[0]), y0: pTop[1], y1: pBot[1] }
   };
 }
@@ -892,7 +903,7 @@ function drawStreetScene(canvas, state) {
 
     return {
       cw, ch, isPC,
-      anchors: { yane: p1.yane, seal: p1.seal, toso: p2.toso, hosho: p2.hosho },
+      anchors: { yane: p1.yane, toso1: p1.toso1L, seal: p1.seal, toso: p2.toso, hosho: p2.hosho },
       hitBoxes: { 1: p1.bounds, 2: p2.bounds }
     };
   }
@@ -961,7 +972,7 @@ function drawStreetScene(canvas, state) {
 
   return {
     cw, ch, isPC,
-    anchors: { yane: p1.yane, seal: p1.seal, toso: p2.toso, hosho: p2.hosho },
+    anchors: { yane: p1.yane, toso1: p1.toso1R, seal: p1.seal, toso: p2.toso, hosho: p2.hosho },
     hitBoxes: { 1: p1.bounds, 2: p2.bounds }
   };
 }
@@ -976,6 +987,7 @@ function drawStreetScene(canvas, state) {
   const priceStrips = Array.from(document.querySelectorAll('[data-price-house]'));
   const pins = {
     yane: document.getElementById('yane'),
+    toso1: document.getElementById('toso1'),
     seal: document.getElementById('seal'),
     toso: document.getElementById('toso'),
     hosho: document.getElementById('hosho')
@@ -990,11 +1002,11 @@ function drawStreetScene(canvas, state) {
     const h1On = isPC || st.house === '1';
     const h2On = isPC || st.house === '2';
     pins.yane.classList.toggle('is-off', !h1On);
+    pins.toso1.classList.toggle('is-off', !h1On);
     pins.seal.classList.toggle('is-off', !h1On);
     pins.toso.classList.toggle('is-off', !h2On);
     pins.hosho.classList.toggle('is-off', !h2On);
 
-    // 各ピンの画面内配置（PC＝左右2軒へ余裕配置 ／ スマホ＝表示中の家の上・下へ重なり0配置）
     const box = (el, x, y) => {
       const w = el.offsetWidth || 150, h = el.offsetHeight || 36;
       const cx = Math.max(8, Math.min(cw - w - 8, x));
@@ -1007,20 +1019,22 @@ function drawStreetScene(canvas, state) {
     const placed = {};
     if (isPC) {
       placed.yane = box(pins.yane, anchors.yane[0] - (pins.yane.offsetWidth || 170) - 70, 52);
-      placed.seal = box(pins.seal, anchors.seal[0] - (pins.seal.offsetWidth || 155) - 75, anchors.seal[1] + 44);
+      placed.toso1 = box(pins.toso1, anchors.toso1[0] - (pins.toso1.offsetWidth || 148) - 82, anchors.toso1[1] - 46);
+      placed.seal = box(pins.seal, anchors.seal[0] - (pins.seal.offsetWidth || 155) - 75, anchors.seal[1] + 54);
       placed.toso = box(pins.toso, anchors.toso[0] + 46, 52);
       placed.hosho = box(pins.hosho, anchors.hosho[0] + 68, anchors.hosho[1] + 54);
     } else {
-      // スマホは2軒同時表示：手前の家側にピンを寄せ、奥の家の視界を塞がない
-      placed.yane = box(pins.yane, 10, 48);
+      // スマホは2軒同時表示：左の家①は上2ピン（屋根カバー・外壁塗装）＋左下（シール）で重なりゼロ配置
+      placed.yane = box(pins.yane, 8, 48);
+      const yaneRight = placed.yane.cx + placed.yane.w + 8;
+      placed.toso1 = box(pins.toso1, Math.max(yaneRight, anchors.toso1[0] - (pins.toso1.offsetWidth || 128) * 0.5), 48);
       placed.seal = box(pins.seal, 10, ch - 48);
       placed.toso = box(pins.toso, cw - (pins.toso.offsetWidth || 184) - 10, 48);
       placed.hosho = box(pins.hosho, cw - (pins.hosho.offsetWidth || 168) - 10, ch - 48);
     }
 
-    // 引き出し線＆ドット描画
     let svgHtml = '';
-    const activeIds = isPC ? ['yane', 'seal', 'toso', 'hosho'] : (st.house === '1' ? ['yane', 'seal'] : ['toso', 'hosho']);
+    const activeIds = isPC ? ['yane', 'toso1', 'seal', 'toso', 'hosho'] : (st.house === '1' ? ['yane', 'toso1', 'seal'] : ['toso', 'hosho']);
     activeIds.forEach(id => {
       const a = anchors[id], b = placed[id];
       if (!a || !b) return;
@@ -1064,7 +1078,7 @@ function drawStreetScene(canvas, state) {
   function setBa(mode) {
     const isBefore = mode === 'before';
     document.body.dataset.ba = isBefore ? 'before' : 'after';
-    stateChip.textContent = isBefore ? '工事前（劣化）' : '完成後';
+    stateChip.textContent = isBefore ? (st.isPC ? '工事前（劣化）' : '工事前') : '完成後';
     baBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.ba === (isBefore ? 'before' : 'after') ? 'true' : 'false'));
     st.baTarget = isBefore ? 1 : 0;
     kick();
